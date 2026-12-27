@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ielts-linter"
+version = "0.2.0"
+description = "Linter thuần code cho IELTS Academic Writing, không gọi LLM"
+requires-python = ">=3.10"
+dependencies = ["spacy>=3.8,<3.9", "wordfreq>=3.1,<4"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+ielts-lint = "linter.cli:main"
+
+[tool.setuptools]
+packages = ["linter"]
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+
+[tool.setuptools.package-data]
+linter = ["data/*", "schema.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

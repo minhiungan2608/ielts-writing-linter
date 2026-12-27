@@ -1,0 +1,11 @@
+{
+  "name": "ielts-linter",
+  "version": "0.2.0",
+  "description": "Linter IELTS Writing chạy trong trình duyệt, không gọi LLM",
+  "license": "MIT AND CC-BY-SA-4.0",
+  "type": "module",
+  "exports": { ".": { "types": "./src/index.ts", "default": "./dist/index.js" }, "./data": "./assets/linter-data.json.gz" },
+  "files": ["dist", "src", "assets"],
+  "engines": { "node": ">=22.13" },
+  "scripts": { "build": "node build.mjs", "test": "node build.mjs && node --test test/*.test.mjs" }
+}

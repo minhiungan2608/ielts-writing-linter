@@ -1,0 +1,2207 @@
+{
+ "version": "0.2.0",
+ "status": "locked",
+ "severity_levels": {
+  "error": "gạch đỏ",
+  "warn": "gạch vàng",
+  "info": "chỉ gợi ý, không tính lỗi"
+ },
+ "rules": [
+  {
+   "rule_id": "lex.spelling",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "spacy",
+    "fn": "spelling",
+    "min_len": 5,
+    "cand_zipf": 3.6,
+    "proper_zipf": 2.8
+   },
+   "explanation_vi": "Từ này sai chính tả. Nếu có nhiều gợi ý, chọn từ hợp nghĩa câu.",
+   "examples": [
+    {
+     "before": "enviroment",
+     "after": "environment"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 714,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     76,
+     80
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.irregular-past",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "spacy",
+    "fn": "irregular_past"
+   },
+   "explanation_vi": "Động từ này bất quy tắc, không thêm -ed.",
+   "examples": [
+    {
+     "before": "prices rised",
+     "after": "prices rose"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 22,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.a-an",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\ba (?!u(?:ni|s[aeiu]|t[eio]|k\\b|r[aeio]|bi)|eu|ew|one\\b|once\\b)(?:[aeiou][a-z]{2,})\\b|\\ban (?:(?!hour|honest|honou?r|heir|herb|histor|hotel|habitual)[bcdfghjklmnpqrstvwxyz][a-z]{2,}|uni[tvqfo][a-z]+|use(?:ful|r|d)\\b|euro[a-z]*)\\b",
+    "case_sensitive": true,
+    "exclude": "\\ban? (?:[A-Z])|\\ban (?:the|a)\\b"
+   },
+   "explanation_vi": "Chọn a/an theo âm đầu của từ đứng sau, không theo chữ cái.",
+   "examples": [
+    {
+     "before": "an useful way",
+     "after": "a useful way"
+    }
+   ],
+   "suggest": {
+    "fn": "swap_article"
+   },
+   "evidence_dev": {
+    "hits_essay": 41,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     20,
+     20
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.double-word",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(the|a|an|of|to|in|is|are|and|for|on|with|by|their|this|at|as|it|be|they|was|were|from) \\1\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Gõ lặp hai lần cùng một từ, xóa bớt một.",
+   "examples": [
+    {
+     "before": "makes the the country",
+     "after": "makes the country"
+    }
+   ],
+   "suggest": {
+    "fn": "keep_first_word"
+   },
+   "evidence_dev": {
+    "hits_essay": 20,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     9,
+     9
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.article-clash",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:the an?|an? the|(?:an?|the) (?:this|these|those|their|its|our|my))\\b",
+    "case_sensitive": true
+   },
+   "explanation_vi": "Hai từ hạn định không đứng cạnh nhau, chỉ giữ một.",
+   "examples": [
+    {
+     "before": "the its juice",
+     "after": "its juice"
+    }
+   ],
+   "suggest": {
+    "fn": "drop_article_before_determiner"
+   },
+   "evidence_dev": {
+    "hits_essay": 6,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     6,
+     6
+    ],
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.uncountable-s",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:informations|knowledges|advices|equipments|furnitures|homeworks|feedbacks|softwares|hardwares|luggages|baggages|machineries|pollutions|electricities|trainings|consumptions|sceneries)\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Danh từ này không đếm được nên không thêm -s.",
+   "examples": [
+    {
+     "before": "useful informations",
+     "after": "useful information"
+    }
+   ],
+   "suggest": {
+    "fn": "singular"
+   },
+   "evidence_dev": {
+    "hits_essay": 19,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     20,
+     20
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.number-millions",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b\\d[\\d.,]* (?:millions|billions|thousands|hundreds|percents)\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Sau con số cụ thể thì million/billion/thousand không thêm -s.",
+   "examples": [
+    {
+     "before": "15 millions people",
+     "after": "15 million people"
+    }
+   ],
+   "suggest": {
+    "fn": "singular"
+   },
+   "evidence_dev": {
+    "hits_essay": 69,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     15,
+     15
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.fixed-phrase",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:despite of|in spite the|in term of|in regards to|with regards to|regardless the|according to me|in the other hand|on another hand|suffer(?:s|ed)? of|(?<!the )suffering of|contribut(?:e|es|ed|ing) for|capable to|responsible of|interested on|different with|similar with|in the weekend|in nowadays|by the contrary|in the end of|emphasi[sz](?:es?|ed|ing) on|discuss(?:es|ed|ing)? about|mention(?:s|ed|ing)? about)\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Cụm này sai giới từ hoặc sai dạng cố định; dùng đúng cụm gợi ý.",
+   "examples": [
+    {
+     "before": "in term of cost",
+     "after": "in terms of cost"
+    }
+   ],
+   "suggest": {
+    "map": {
+     "despite of": "despite",
+     "in spite the": "in spite of the",
+     "in term of": "in terms of",
+     "in regards to": "with regard to",
+     "with regards to": "with regard to",
+     "regardless the": "regardless of the",
+     "according to me": "in my opinion",
+     "in the other hand": "on the other hand",
+     "on another hand": "on the other hand",
+     "suffer of": "suffer from",
+     "suffers of": "suffers from",
+     "suffered of": "suffered from",
+     "suffering of": "suffering from",
+     "contribute for": "contribute to",
+     "contributes for": "contributes to",
+     "contributed for": "contributed to",
+     "contributing for": "contributing to",
+     "capable to": "capable of",
+     "responsible of": "responsible for",
+     "interested on": "interested in",
+     "different with": "different from",
+     "similar with": "similar to",
+     "in the weekend": "at the weekend",
+     "in nowadays": "nowadays",
+     "by the contrary": "on the contrary",
+     "in the end of": "at the end of",
+     "emphasise on": "emphasise",
+     "emphasises on": "emphasises",
+     "emphasised on": "emphasised",
+     "emphasising on": "emphasising",
+     "emphasize on": "emphasize",
+     "emphasizes on": "emphasizes",
+     "emphasized on": "emphasized",
+     "emphasizing on": "emphasizing",
+     "discuss about": "discuss",
+     "discusses about": "discusses",
+     "discussed about": "discussed",
+     "discussing about": "discussing",
+     "mention about": "mention",
+     "mentions about": "mentions",
+     "mentioned about": "mentioned",
+     "mentioning about": "mentioning"
+    }
+   },
+   "evidence_dev": {
+    "hits_essay": 52,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     19,
+     20
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.reach-to",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?<!\\ba )reach(?:es|ed|ing)? (?:at|to)(?= (?:(?:about|around|approximately|over|nearly|almost|just|only|roughly|exactly|under|above|below|more than|less than|fewer than|up to|at least|at most) )*(?:[$£€]?\\d|(?:hundreds|thousands|millions|billions|dozens|tens) of\\b|(?:a|one|two|three|four|five|six|seven|eight|nine|ten|half a) (?:hundred|thousand|million|billion)\\b|(?:a|an|the|its|their|another)(?: [a-z-]+){0,2} (?:peaks?|levels?|highs|lows|points?|numbers?|figures?|percentages?|proportions?|totals?|maximum|minimum|position|stage|amounts?|values?|rates?|marks?|limits?|thresholds?|records?|averages?|majorit(?:y|ies)|targets?|goals?|milestones?|ratios?|shares?|volumes?|sums?|conclusions?|consensus|agreements?|compromises?|decisions?|(?:high|low|highest|lowest|top|bottom)(?=\\b(?![ -](?!of\\b|in\\b|with\\b|by\\b|at\\b|for\\b|during\\b|over\\b|after\\b|before\\b|when\\b|and\\b|but\\b|since\\b|until\\b|from\\b|to\\b)[a-z])))\\b|(?:high|low|record|new|similar|comparable|equal|maximum|minimum|unprecedented|historic|all-time) (?:levels?|rates?|highs?|lows?|peaks?|numbers?|figures?|amounts?|values?|points?|totals?)\\b|(?:its|the) (?:highest|lowest|peak)(?=\\b(?![ -](?!of\\b|in\\b|with\\b|by\\b|at\\b|for\\b|during\\b|over\\b|after\\b|before\\b|when\\b|and\\b|but\\b|since\\b|until\\b|from\\b|to\\b)[a-z]))|peak\\b))",
+    "exclude": "\\b(?:a|within|beyond|out of) reach\\b|\\bbe reached at\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Reach đi thẳng với tân ngữ, không có to hay at: reach 40%, reach a peak.",
+   "examples": [
+    {
+     "before": "reached to 40%",
+     "after": "reached 40%"
+    }
+   ],
+   "suggest": {
+    "fn": "keep_first_word"
+   },
+   "evidence_dev": {
+    "hits_essay": 17,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.affect-effect",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "spacy",
+    "fn": "affect_on"
+   },
+   "explanation_vi": "Affect là động từ, đi thẳng với tân ngữ: affect children. Danh từ là effect: an effect on children.",
+   "examples": [
+    {
+     "before": "has an affect on health",
+     "after": "has an effect on health"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 2,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.follow-by",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\bfollowing by\\b|(?<=, )followed with\\b|(?<=[.!?] )Comparing (?:to|with)\\b|\\bas compare to\\b|\\bin compare to\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Ở đây cần phân từ bị động: followed by, compared to/with.",
+   "examples": [
+    {
+     "before": "tennis, following by golf",
+     "after": "tennis, followed by golf"
+    }
+   ],
+   "suggest": {
+    "map": {
+     "following by": "followed by",
+     "followed with": "followed by",
+     "comparing to": "compared to",
+     "comparing with": "compared with",
+     "as compare to": "compared to",
+     "in compare to": "compared to"
+    }
+   },
+   "evidence_dev": {
+    "hits_essay": 14,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     14,
+     15
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.between-to",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\bbetween (?:the (?:years? )?)?\\d(?:[\\d.,]*\\d)?%? (?:to|until|till) (?:the )?\\d(?:[\\d.,]*\\d)?%?|\\bfrom (?:19|20)\\d\\d and (?:19|20)\\d\\d\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Between đi với and, from đi với to, không trộn hai cặp.",
+   "examples": [
+    {
+     "before": "between 1990 to 2005",
+     "after": "between 1990 and 2005"
+    }
+   ],
+   "suggest": {
+    "fn": "between_and"
+   },
+   "evidence_dev": {
+    "hits_essay": 24,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     15,
+     15
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.account-for",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\baccount(?:s|ed|ing) (?:about|around|approximately|nearly|almost|just|only|over|\\d|the (?:largest|highest|lowest|biggest|least|most|smallest)|roughly)",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Nói về tỷ trọng thì dùng account for, không bỏ for.",
+   "examples": [
+    {
+     "before": "accounted 40%",
+     "after": "accounted for 40%"
+    }
+   ],
+   "suggest": {
+    "fn": "insert_for"
+   },
+   "evidence_dev": {
+    "hits_essay": 5,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     5,
+     5
+    ],
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.double-comparative",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\bmore (?:better|worse|easier|cheaper|higher|lower|bigger|larger|faster|healthier|happier|safer|stronger|smaller|older|younger|greater|wider|longer|shorter|busier|richer|poorer)\\b|\\bthe most (?:highest|lowest|biggest|largest|easiest|best|greatest|cheapest|smallest)\\b",
+    "case_sensitive": false,
+    "exclude": "more and more (?:older|younger) people|\\band more (?:better|worse|easier|cheaper|faster|healthier|happier|safer|stronger|harder|simpler|quicker|cleaner|smarter|higher|lower|bigger|larger|smaller|greater|wider|longer|shorter|busier|richer|poorer)\\b"
+   },
+   "explanation_vi": "Tính từ đã ở dạng so sánh, không thêm more/most.",
+   "examples": [
+    {
+     "before": "more cheaper",
+     "after": "cheaper"
+    }
+   ],
+   "suggest": {
+    "fn": "drop_more_most"
+   },
+   "evidence_dev": {
+    "hits_essay": 6,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     9,
+     9
+    ],
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.then-than",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:more|less|higher|lower|larger|greater|better|rather|fewer|bigger|smaller|cheaper) then\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "So sánh dùng than, còn then nghĩa là 'sau đó'.",
+   "examples": [
+    {
+     "before": "rather then",
+     "after": "rather than"
+    }
+   ],
+   "suggest": {
+    "fn": "than"
+   },
+   "evidence_dev": {
+    "hits_essay": 4,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     4,
+     4
+    ],
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.its-possessive",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\bit['’]s (?:own|peak|population|role|effects?|impact|value|share|percentage|figure|benefits|advantages|drawbacks|citizens|economy)\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "It's là viết tắt của it is; sở hữu viết là its.",
+   "examples": [
+    {
+     "before": "it's population",
+     "after": "its population"
+    }
+   ],
+   "suggest": {
+    "fn": "its"
+   },
+   "evidence_dev": {
+    "hits_essay": 5,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     5,
+     5
+    ],
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.amount-plural",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\bamounts? of (?:people|students|visitors|tourists|cars|children|passengers|vehicles|users|jobs|countries|houses|workers|calls|books|households|women|men|cups|customers|trips|graduates|employees|places|buildings)\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Danh từ đếm được số nhiều đi với number, không đi với amount.",
+   "examples": [
+    {
+     "before": "the amount of people",
+     "after": "the number of people"
+    }
+   ],
+   "suggest": {
+    "fn": "number_of"
+   },
+   "evidence_dev": {
+    "hits_essay": 19,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     15,
+     15
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.misform",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:alot|aswell|eventhough|nowaday|now a days|inspite|childrens(?!['’])|womens(?!['’])|elderlies|percentum|loose (?:their|its|weight)|has became|have became|the most (?:amount|percentage))\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Dạng này không đúng chuẩn tiếng Anh; dùng dạng gợi ý.",
+   "examples": [
+    {
+     "before": "alot of people",
+     "after": "a lot of people"
+    }
+   ],
+   "suggest": {
+    "map": {
+     "alot": "a lot",
+     "aswell": "as well",
+     "eventhough": "even though",
+     "nowaday": "nowadays",
+     "now a days": "nowadays",
+     "inspite": "in spite",
+     "childrens": "children",
+     "womens": "women",
+     "elderlies": "elderly people",
+     "percentum": "percentage",
+     "loose their": "lose their",
+     "loose its": "lose its",
+     "loose weight": "lose weight",
+     "has became": "has become",
+     "have became": "have become",
+     "the most amount": "the largest amount",
+     "the most percentage": "the highest percentage"
+    }
+   },
+   "evidence_dev": {
+    "hits_essay": 26,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     20,
+     20
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.table-chart",
+   "tier": "lexical",
+   "severity": "warn",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\btable (?:chart|graph)\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Bảng số liệu chỉ cần gọi là table, không thêm chart hay graph.",
+   "examples": [
+    {
+     "before": "The table chart shows",
+     "after": "The table shows"
+    }
+   ],
+   "suggest": {
+    "fn": "keep_first_word"
+   },
+   "evidence_dev": {
+    "hits_essay": 9,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.informal",
+   "tier": "lexical",
+   "severity": "warn",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:kids?|folks|moms?|dads?|guys|gonna|wanna|gotta|stuff|tons of|a bunch of|plus points?|flip side|reckon|mess(?:es|ed|ing)? up|meetups?|lots of)\\b",
+    "case_sensitive": false,
+    "exclude": "(?:\\d|illion|thousand|hundred) tons of"
+   },
+   "explanation_vi": "Từ này thuộc văn nói; văn viết học thuật nên dùng từ trung tính hơn.",
+   "examples": [
+    {
+     "before": "kids",
+     "after": "children"
+    }
+   ],
+   "suggest": {
+    "map": {
+     "kid": "child",
+     "kids": "children",
+     "folks": "people",
+     "mom": "mother",
+     "moms": "mothers",
+     "dad": "father",
+     "dads": "fathers",
+     "guys": "people",
+     "gonna": "going to",
+     "wanna": "want to",
+     "gotta": "have to",
+     "plus point": "advantage",
+     "plus points": "advantages",
+     "reckon": "believe",
+     "meetup": "meeting",
+     "meetups": "meetings",
+     "a bunch of": "a group of"
+    }
+   },
+   "evidence_dev": {
+    "hits_essay": 154,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     20,
+     20
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.contraction",
+   "tier": "lexical",
+   "severity": "warn",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:don|doesn|didn|can|couldn|won|wouldn|shouldn|isn|aren|wasn|weren|haven|hasn|hadn|mustn)['’]t\\b|\\b(?:i|you|we|they)['’](?:re|ve|ll|m)\\b|\\b(?:it|there|that|what)['’]s (?=(?:a|an|the|not|very|also|been|because|important|clear|no)\\b)",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Văn viết học thuật dùng dạng đầy đủ thay vì dạng rút gọn.",
+   "examples": [
+    {
+     "before": "don't",
+     "after": "do not"
+    }
+   ],
+   "suggest": {
+    "fn": "expand_contraction"
+   },
+   "evidence_dev": {
+    "hits_essay": 141,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     20,
+     20
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.etc",
+   "tier": "lexical",
+   "severity": "info",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\betc\\b\\.?|\\band so (?:on|forth)\\b|\\band many more\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Liệt kê bỏ lửng làm ý mơ hồ; nêu hẳn ví dụ hoặc dùng such as.",
+   "examples": [
+    {
+     "before": "buses, trains, etc.",
+     "after": "public transport such as buses and trains"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 46,
+    "hits_upgraded_text": 1,
+    "adjudicated_phase1": null,
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.given-chart",
+   "tier": "lexical",
+   "severity": "info",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\bthe (?:given|provided)(?: \\w+){0,2} (?:charts?|graphs?|tables?|diagrams?|maps?|data|figures?|pictures?|plans?|illustrations?)\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Có thể bỏ given/provided vì câu vẫn đủ nghĩa.",
+   "examples": [
+    {
+     "before": "The given chart shows",
+     "after": "The chart shows"
+    }
+   ],
+   "suggest": {
+    "fn": "drop_given"
+   },
+   "evidence_dev": {
+    "hits_essay": 214,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.info-about",
+   "tier": "lexical",
+   "severity": "info",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:illustrat|show|giv|provid|demonstrat|display|present|highlight|depict|describ)(?:e|es|s|ed|ing)? (?:the |some |us )?(?:information|data|details) (?:about|on|regarding|of)\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Cách mở này hơi vòng; có thể nói thẳng biểu đồ so sánh hay thể hiện điều gì.",
+   "examples": [
+    {
+     "before": "gives information about",
+     "after": "compares"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 176,
+    "hits_upgraded_text": 8,
+    "adjudicated_phase1": null,
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.opinion-double",
+   "tier": "lexical",
+   "severity": "warn",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:in my opinion|to my mind),? i (?:\\w+ )?(?:think|believe|agree|feel|consider|suppose)\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "In my opinion và I think trùng nghĩa, chỉ giữ một.",
+   "examples": [
+    {
+     "before": "In my opinion, I think",
+     "after": "I think"
+    }
+   ],
+   "suggest": {
+    "fn": "drop_opinion"
+   },
+   "evidence_dev": {
+    "hits_essay": 24,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.redundant",
+   "tier": "lexical",
+   "severity": "warn",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:solutions? to solve|urban cities|still remain(?:s|ed)?|rose up|famous celebrit\\w+|return back|could possibly|may possibly|might possibly|due to the fact that|because of the fact that|owing to the fact that)\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Các từ trong cụm lặp nghĩa nhau, rút gọn lại.",
+   "examples": [
+    {
+     "before": "still remained",
+     "after": "remained"
+    }
+   ],
+   "suggest": {
+    "map": {
+     "solution to solve": "solution to",
+     "solutions to solve": "solutions to",
+     "urban cities": "cities",
+     "still remain": "remain",
+     "still remains": "remains",
+     "still remained": "remained",
+     "rose up": "rose",
+     "famous celebrity": "celebrity",
+     "famous celebrities": "celebrities",
+     "return back": "return",
+     "could possibly": "could",
+     "may possibly": "may",
+     "might possibly": "might",
+     "due to the fact that": "because",
+     "because of the fact that": "because",
+     "owing to the fact that": "because"
+    }
+   },
+   "evidence_dev": {
+    "hits_essay": 52,
+    "hits_upgraded_text": 1,
+    "adjudicated_phase1": null,
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.template",
+   "tier": "lexical",
+   "severity": "info",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\bthis essay (?:will|is going to|aims|shall|discusses|delves)\\b|\\bin this essay,? i\\b|\\bi will (?:discuss|explain|elaborate)\\b|\\b(?:in a nutshell|last but not least|first and foremost|in this day and age|to commence with|to recapitulate|i opine|a plethora of)\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Cụm này khá khuôn sáo; nên nêu thẳng ý chính.",
+   "examples": [
+    {
+     "before": "This essay will discuss both views.",
+     "after": "(nêu thẳng quan điểm)"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 365,
+    "hits_upgraded_text": 1,
+    "adjudicated_phase1": null,
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "orth.space-punct",
+   "tier": "lexical",
+   "severity": "warn",
+   "matcher": {
+    "type": "regex",
+    "pattern": "(?<=[A-Za-z0-9%]) +[,;:.!?](?=\\s|$)",
+    "case_sensitive": true
+   },
+   "explanation_vi": "Không để khoảng trắng trước dấu câu.",
+   "examples": [
+    {
+     "before": "fields , so",
+     "after": "fields, so"
+    }
+   ],
+   "suggest": {
+    "fn": "strip_leading_space"
+   },
+   "evidence_dev": {
+    "hits_essay": 223,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     15,
+     15
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "orth.missing-space",
+   "tier": "lexical",
+   "severity": "warn",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b[A-Za-z]*[a-z]{2}[,;](?=[A-Za-z])|\\b[A-Za-z]*[a-z]{2}\\.(?=[A-Z][a-z])",
+    "case_sensitive": true
+   },
+   "explanation_vi": "Sau dấu câu cần một khoảng trắng.",
+   "examples": [
+    {
+     "before": "life.Furthermore",
+     "after": "life. Furthermore"
+    }
+   ],
+   "suggest": {
+    "fn": "add_space"
+   },
+   "evidence_dev": {
+    "hits_essay": 364,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     15,
+     15
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "orth.lower-i",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "(?<![\\w.'’-])i(?= (?!phone|pad)[a-z]|['’]m\\b)",
+    "case_sensitive": true
+   },
+   "explanation_vi": "Đại từ I luôn viết hoa.",
+   "examples": [
+    {
+     "before": "i believe",
+     "after": "I believe"
+    }
+   ],
+   "suggest": {
+    "fn": "upper"
+   },
+   "evidence_dev": {
+    "hits_essay": 28,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     15,
+     15
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "orth.proper-noun",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:english|chinese|vietnamese|japanese|french|german|british|american|european|asian|african|australian|canadian|indian|italian|spanish|korean|america|europe|asia|africa|australia|canada|japan|india|france|germany|vietnam|london|january|february|april|june|july|september|october|november|december)\\b",
+    "case_sensitive": true
+   },
+   "explanation_vi": "Tên nước, ngôn ngữ, quốc tịch và tháng phải viết hoa.",
+   "examples": [
+    {
+     "before": "in canada",
+     "after": "in Canada"
+    }
+   ],
+   "suggest": {
+    "fn": "capitalize"
+   },
+   "evidence_dev": {
+    "hits_essay": 35,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     15,
+     15
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "orth.sentence-case",
+   "tier": "lexical",
+   "severity": "warn",
+   "matcher": {
+    "type": "regex",
+    "pattern": "(?<=[a-z]{3}[.!?] )(?<!\\betc\\. )(?<!\\be\\.g\\. )(?<!\\bi\\.e\\. )(?<!\\bvs\\. )(?<!\\bapprox\\. )(?<!\\bDr\\. )(?<!\\bMr\\. )(?<!\\bMrs\\. )(?<!\\bMs\\. )(?<!\\bProf\\. )(?<!\\bSt\\. )(?<!\\bNo\\. )(?<!\\bFig\\. )(?<!\\bcf\\. )(?<!\\bal\\. )(?<!\\bInc\\. )(?<!\\bLtd\\. )(?<!\\bJr\\. )(?<!\\bSr\\. )(?<!\\bdept\\. )(?<!\\best\\. )(?<!\\bmax\\. )(?<!\\bmin\\. )(?<!\\bJan\\. )(?<!\\bFeb\\. )(?<!\\bAug\\. )(?<!\\bSept\\. )(?<!\\bOct\\. )(?<!\\bNov\\. )(?<!\\bDec\\. )[a-z]{2,}(?= )",
+    "case_sensitive": true
+   },
+   "explanation_vi": "Đầu câu phải viết hoa.",
+   "examples": [
+    {
+     "before": "noodles. the second",
+     "after": "noodles. The second"
+    }
+   ],
+   "suggest": {
+    "fn": "capitalize"
+   },
+   "evidence_dev": {
+    "hits_essay": 64,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     15,
+     15
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "orth.decimal-comma",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "(?<![\\d,.])\\d{1,3},\\d{1,2}(?![\\d,]) ?%",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Số thập phân tiếng Anh dùng dấu chấm.",
+   "examples": [
+    {
+     "before": "29,80%",
+     "after": "29.80%"
+    }
+   ],
+   "suggest": {
+    "fn": "decimal_point"
+   },
+   "evidence_dev": {
+    "hits_essay": 59,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     15,
+     15
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "orth.age-hyphen",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b\\d+[ -]years?[ -]old (?=(?:people|persons?|group|groups|age|men|women|children|students|boys|girls|individuals|adults|residents|population|bracket|category)\\b)",
+    "case_sensitive": false,
+    "exclude": "\\d-year-old "
+   },
+   "explanation_vi": "Cụm tuổi đứng trước danh từ cần gạch nối và không có -s.",
+   "examples": [
+    {
+     "before": "45 years old group",
+     "after": "45-year-old group"
+    }
+   ],
+   "suggest": {
+    "fn": "hyphenate_age"
+   },
+   "evidence_dev": {
+    "hits_essay": 15,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     15,
+     15
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "syn.sva-noun",
+   "tier": "syntax",
+   "severity": "warn",
+   "matcher": {
+    "type": "spacy",
+    "fn": "sva_noun"
+   },
+   "explanation_vi": "Danh từ và động từ chưa khớp số: danh từ số ít đi với động từ số ít, số nhiều đi với số nhiều.",
+   "examples": [
+    {
+     "before": "The lakes starts",
+     "after": "The lakes start"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 113,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     40,
+     45
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "syn.sva-pronoun",
+   "tier": "syntax",
+   "severity": "error",
+   "matcher": {
+    "type": "spacy",
+    "fn": "sva_pron"
+   },
+   "explanation_vi": "Đại từ và động từ chưa hòa hợp số ít/số nhiều.",
+   "examples": [
+    {
+     "before": "it help people",
+     "after": "it helps people"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 16,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     16,
+     16
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "syn.number-of-verb",
+   "tier": "syntax",
+   "severity": "error",
+   "matcher": {
+    "type": "spacy",
+    "fn": "number_of"
+   },
+   "explanation_vi": "Chủ ngữ là 'the number' (số ít) nên động từ chia số ít.",
+   "examples": [
+    {
+     "before": "the number of visits were",
+     "after": "the number of visits was"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 8,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     8,
+     8
+    ],
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "syn.there-be",
+   "tier": "syntax",
+   "severity": "error",
+   "matcher": {
+    "type": "spacy",
+    "fn": "there_be"
+   },
+   "explanation_vi": "There is/are phải khớp số với danh từ theo sau.",
+   "examples": [
+    {
+     "before": "There is many reasons",
+     "after": "There are many reasons"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 8,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     8,
+     8
+    ],
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "syn.one-of",
+   "tier": "syntax",
+   "severity": "error",
+   "matcher": {
+    "type": "spacy",
+    "fn": "one_of"
+   },
+   "explanation_vi": "Sau one of the là danh từ số nhiều.",
+   "examples": [
+    {
+     "before": "one of the main cause",
+     "after": "one of the main causes"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 8,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     8,
+     8
+    ],
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "syn.det-noun",
+   "tier": "syntax",
+   "severity": "error",
+   "matcher": {
+    "type": "spacy",
+    "fn": "det_noun"
+   },
+   "explanation_vi": "A, each, every, another đi với danh từ số ít; many, several, these, different đi với danh từ số nhiều.",
+   "examples": [
+    {
+     "before": "these period",
+     "after": "these periods"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 71,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     25,
+     25
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "syn.modal-base",
+   "tier": "syntax",
+   "severity": "error",
+   "matcher": {
+    "type": "spacy",
+    "fn": "modal_base"
+   },
+   "explanation_vi": "Sau can/will/should, do/does/did not và to, động từ giữ nguyên mẫu: can lead, did not know, to reduce.",
+   "examples": [
+    {
+     "before": "this will helps",
+     "after": "this will help"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 26,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     20,
+     20
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "syn.be-intransitive",
+   "tier": "syntax",
+   "severity": "error",
+   "matcher": {
+    "type": "spacy",
+    "fn": "be_intrans"
+   },
+   "explanation_vi": "Động từ này không có dạng bị động: bỏ be rồi chia động từ, ví dụ The accident happened, It belongs to them.",
+   "examples": [
+    {
+     "before": "is belong to",
+     "after": "belongs to"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 20,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     20,
+     20
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "syn.linker-comma",
+   "tier": "syntax",
+   "severity": "warn",
+   "matcher": {
+    "type": "regex",
+    "pattern": "(?:(?<=\\. )|(?<=\\n)|(?<=^))(?:However|Moreover|Furthermore|In addition|In conclusion|For example|For instance|Therefore|As a result|Nevertheless|Additionally|Consequently|On the other hand|In contrast|Overall|Firstly|Secondly|Finally) (?=(?:the|it|they|there|people|this|these|many|some|we|i|he|she|a|an)\\b)[a-z]+",
+    "case_sensitive": true
+   },
+   "explanation_vi": "Từ nối đầu câu cần dấu phẩy theo sau.",
+   "examples": [
+    {
+     "before": "However there are",
+     "after": "However, there are"
+    }
+   ],
+   "suggest": {
+    "fn": "comma_after_linker"
+   },
+   "evidence_dev": {
+    "hits_essay": 52,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     20,
+     20
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "syn.linker-splice",
+   "tier": "syntax",
+   "severity": "error",
+   "matcher": {
+    "type": "spacy",
+    "fn": "linker_splice"
+   },
+   "explanation_vi": "However/therefore không nối được hai câu bằng dấu phẩy; dùng dấu chấm hoặc chấm phẩy.",
+   "examples": [
+    {
+     "before": "It is cheap, however it breaks",
+     "after": "It is cheap; however, it breaks"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 51,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     30,
+     30
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "syn.comma-splice",
+   "tier": "syntax",
+   "severity": "info",
+   "matcher": {
+    "type": "spacy",
+    "fn": "comma_splice"
+   },
+   "explanation_vi": "Hai câu độc lập đang nối chỉ bằng dấu phẩy.",
+   "examples": [
+    {
+     "before": "Many people agree, they think so",
+     "after": "Many people agree. They think so"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 19,
+    "hits_upgraded_text": 2,
+    "adjudicated_phase1": [
+     14,
+     20
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "syn.fragment",
+   "tier": "syntax",
+   "severity": "error",
+   "matcher": {
+    "type": "spacy",
+    "fn": "fragment"
+   },
+   "explanation_vi": "Câu chỉ có vế phụ mở bằng because/although/while/whereas, thiếu vế chính; nối với câu bên cạnh hoặc bỏ liên từ.",
+   "examples": [
+    {
+     "before": "While shops grew by 7%.",
+     "after": "Shops grew by 7%."
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 23,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": [
+     29,
+     30
+    ],
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "syn.double-conj",
+   "tier": "syntax",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "(?:(?<=[.!?]\\s)|(?<=\\n)|(?<=^))(?:Although|Though|Even though),? [^.!?\\n;,]{4,140}, but\\b(?! also\\b)",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Đã có although/though/even though mở vế nhượng bộ thì không dùng thêm but.",
+   "examples": [
+    {
+     "before": "Although it is cheap, but",
+     "after": "Although it is cheap,"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 1,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   },
+   "suggest": {
+    "fn": "drop_trailing_conj"
+   }
+  },
+  {
+   "rule_id": "syn.despite-clause",
+   "tier": "syntax",
+   "severity": "info",
+   "matcher": {
+    "type": "spacy",
+    "fn": "despite_clause"
+   },
+   "explanation_vi": "Despite đi với danh từ hoặc V-ing, không đi với mệnh đề.",
+   "examples": [
+    {
+     "before": "despite it is cheap",
+     "after": "although it is cheap"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 0,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "diag.percent-point",
+   "tier": "diagnostic",
+   "severity": "warn",
+   "matcher": {
+    "type": "diagnostic",
+    "fn": "percent_point"
+   },
+   "explanation_vi": "Chênh lệch giữa hai tỷ lệ tính bằng điểm phần trăm (percentage points).",
+   "examples": [
+    {
+     "before": "rose by 7% from 12% to 19%",
+     "after": "rose by 7 percentage points"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 1,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "diag.linker-repeat",
+   "tier": "diagnostic",
+   "severity": "info",
+   "matcher": {
+    "type": "diagnostic",
+    "fn": "linker_repeat",
+    "min": 3
+   },
+   "explanation_vi": "Một từ nối mở đầu câu quá nhiều lần, thử nối bằng đại từ hoặc mệnh đề.",
+   "examples": [
+    {
+     "before": "However... However... However...",
+     "after": "đổi cách nối ý"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 20,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "diag.linker-density",
+   "tier": "diagnostic",
+   "severity": "info",
+   "matcher": {
+    "type": "diagnostic",
+    "fn": "linker_density",
+    "min_ratio": 0.45,
+    "min_sents": 8
+   },
+   "explanation_vi": "Nhiều câu mở đầu bằng từ nối nên mạch bài dễ bị máy móc.",
+   "examples": [
+    {
+     "before": "Firstly... Moreover... Furthermore...",
+     "after": "giảm bớt từ nối đầu câu"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 281,
+    "hits_upgraded_text": 1,
+    "adjudicated_phase1": null,
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "diag.length",
+   "tier": "diagnostic",
+   "severity": "error",
+   "matcher": {
+    "type": "diagnostic",
+    "fn": "length"
+   },
+   "explanation_vi": "Bài chưa đủ số từ tối thiểu: Task 1 cần 150 từ, Task 2 cần 250 từ.",
+   "examples": [
+    {
+     "before": "Task 2: 210 từ",
+     "after": ">= 250 từ"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 188,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "lex.uncountable-verb",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:evidences|traffics|transports|staffs)\\b",
+    "case_sensitive": false,
+    "pos_not": "VERB"
+   },
+   "explanation_vi": "Danh từ này không đếm được nên không thêm -s.",
+   "examples": [
+    {
+     "before": "clear evidences",
+     "after": "clear evidence"
+    }
+   ],
+   "suggest": {
+    "fn": "singular"
+   },
+   "evidence_dev": {
+    "hits_essay": 16,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "ok"
+   }
+  },
+  {
+   "rule_id": "syn.because-so",
+   "tier": "syntax",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "(?:(?<=[.!?]\\s)|(?<=\\n)|(?<=^))(?:Because|Since),? [^.!?\\n;,]{4,140}, so\\b(?! (?:that|many|much|few|little|far|long|high|low|well|badly|hard|fast|often|soon|quickly|slowly|easily|strongly|deeply|closely|widely|heavily|greatly|highly|must|should|would|could|will|can|may|might|do|does|did|is|are|was|were|have|has|had)\\b)",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Đã có because/since mở vế nguyên nhân thì không dùng thêm so.",
+   "examples": [
+    {
+     "before": "Because it is cheap, so people buy it.",
+     "after": "Because it is cheap, people buy it."
+    }
+   ],
+   "suggest": {
+    "fn": "drop_trailing_conj"
+   },
+   "evidence_dev": {
+    "hits_essay": 1,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.repeat-again",
+   "tier": "lexical",
+   "severity": "warn",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:repeat(?:s|ed|ing)? (?:it |this |that |them )?again|revert(?:s|ed|ing)? back|repl(?:y|ies|ied|ying) back|collaborat(?:e|es|ed|ing) together|cooperat(?:e|es|ed|ing) together|combin(?:e|es|ed|ing) together|merg(?:e|es|ed|ing) together|interact(?:s|ed|ing)? together|unexpected surprises?|free gifts?|mutual cooperation)\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Cụm này lặp nghĩa (ví dụ repeat đã mang nghĩa làm lại); bỏ từ thừa cho gọn.",
+   "examples": [
+    {
+     "before": "repeat again",
+     "after": "repeat"
+    }
+   ],
+   "suggest": {
+    "fn": "drop_redundant_word"
+   },
+   "evidence_dev": {
+    "hits_essay": 1,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.more-and-more-comp",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\bmore and more (?:better|worse|easier|cheaper|faster|healthier|happier|safer|stronger|harder|simpler|quicker|cleaner|smarter|higher|lower|bigger|larger|smaller|greater|wider|longer|shorter|busier|richer|poorer)\\b(?!-|\\s+education\\b)",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Tính từ ngắn không dùng 'more and more + so sánh hơn'; dùng 'higher and higher' hoặc 'increasingly high'.",
+   "examples": [
+    {
+     "before": "more and more higher",
+     "after": "higher and higher"
+    }
+   ],
+   "suggest": {
+    "fn": "double_comp_and"
+   },
+   "evidence_dev": {
+    "hits_essay": 3,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.opinion-prep",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:according to (?:my|our) (?:opinion|view|point of view|perspective)|in (?:my|our) point of view|on (?:my|our) (?:opinion|point of view)|from (?:my|our) opinion)\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Dùng 'in my opinion' hoặc 'from my point of view', không dùng 'according to/on my opinion' hay 'in my point of view'.",
+   "examples": [
+    {
+     "before": "in my point of view",
+     "after": "from my point of view"
+    }
+   ],
+   "suggest": {
+    "fn": "opinion_prep_fix"
+   },
+   "evidence_dev": {
+    "hits_essay": 3,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.explain-person",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\bexplain(?:s|ed|ing)? (?:(?:me|us|him|them)(?=\\b (?:about|how|why|what|when|where|whether|that|the|this|these|those|my|your|his|her|its|our|their|a|an|all|everything|nothing|something|anything)\\b)|her(?=\\b (?:about|how|why|what|when|where|whether|that|the|a|an|this|these|those|everything|something|anything)\\b))",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Explain không đi thẳng với tân ngữ chỉ người; thêm 'to': explain to me/him/them.",
+   "examples": [
+    {
+     "before": "explain me why",
+     "after": "explain to me why"
+    }
+   ],
+   "suggest": {
+    "fn": "insert_to"
+   },
+   "evidence_dev": {
+    "hits_essay": 1,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.cope-up",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\bcop(?:e|es|ed|ing) up with\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Cụm chuẩn là 'cope with' (đối phó với), không có 'up'.",
+   "examples": [
+    {
+     "before": "cope up with stress",
+     "after": "cope with stress"
+    }
+   ],
+   "suggest": {
+    "fn": "drop_up"
+   },
+   "evidence_dev": {
+    "hits_essay": 0,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.role-for",
+   "tier": "lexical",
+   "severity": "warn",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\bplay(?:s|ed|ing)? (?:a|an) (?:[a-z-]+ ){0,2}role for(?= [a-z]{3,}ing\\b| (?:the )?(?:development|growth|improvement|protection|education|economy|environment|society|success|future|health|progress|reduction|prevention|conservation|preservation|sustainability)\\b)",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Cụm chuẩn là 'play a ... role in' (đóng vai trò trong việc gì), không dùng 'for'.",
+   "examples": [
+    {
+     "before": "play a vital role for reducing crime",
+     "after": "play a vital role in reducing crime"
+    }
+   ],
+   "suggest": {
+    "fn": "for_to_in"
+   },
+   "evidence_dev": {
+    "hits_essay": 0,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.lack-of-verb",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:lacks|lacked|lacking) of\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Khi lack là động từ thì đi thẳng với tân ngữ, không có 'of': lacks funding (chỉ danh từ 'a lack of' mới có 'of').",
+   "examples": [
+    {
+     "before": "lacks of funding",
+     "after": "lacks funding"
+    }
+   ],
+   "suggest": {
+    "fn": "keep_first_word"
+   },
+   "evidence_dev": {
+    "hits_essay": 1,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.comprise-of",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:comprise|comprises|comprising) of\\b|(?<!\\bis )(?<!\\bare )(?<!\\bwas )(?<!\\bwere )(?<!\\bbe )(?<!\\bbeen )(?<!\\bbeing )\\bcomprised of\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Comprise đã mang nghĩa 'bao gồm', đi thẳng với tân ngữ không có 'of' (hoặc dùng 'consist of').",
+   "examples": [
+    {
+     "before": "comprises of three stages",
+     "after": "comprises three stages"
+    }
+   ],
+   "suggest": {
+    "fn": "keep_first_word"
+   },
+   "evidence_dev": {
+    "hits_essay": 3,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.do-mistake",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:do|does|did|doing|done) (?:a |an |the |many |some |several |few |more |fewer |such |big |huge |serious |common |silly |similar |same )?mistakes?\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Mistake đi với động từ 'make' (make a mistake), không đi với 'do'.",
+   "examples": [
+    {
+     "before": "do a mistake",
+     "after": "make a mistake"
+    }
+   ],
+   "suggest": {
+    "fn": "do_to_make"
+   },
+   "evidence_dev": {
+    "hits_essay": 0,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.marry-with",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:marr(?:y|ies|ying) with|(?:get|gets|got|getting|gotten) married with|married with (?:a |an |the |my |his |her |their |our |your )?(?:man|woman|person|partner|someone|somebody|anyone|foreigner|colleague|friend))\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Động từ 'marry' đi thẳng với tân ngữ không có 'with'; dạng tính từ là 'get/be married to'.",
+   "examples": [
+    {
+     "before": "get married with",
+     "after": "get married to"
+    }
+   ],
+   "suggest": {
+    "fn": "marry_fix"
+   },
+   "evidence_dev": {
+    "hits_essay": 0,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.be-agree",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:am|is|are|was|were) (?:totally |completely |strongly |fully |partially |partly |really |not )?(?:agree|disagree)(?=\\b(?: with| that| on| about| to|[.,;!?]|$))",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Agree/disagree là động từ thường, không đi kèm 'be': dùng 'I strongly agree' thay vì 'I am strongly agree'.",
+   "examples": [
+    {
+     "before": "I am strongly agree",
+     "after": "I strongly agree"
+    }
+   ],
+   "suggest": {
+    "fn": "drop_be_agree"
+   },
+   "evidence_dev": {
+    "hits_essay": 3,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.modal-able",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:can|could|will|would|should|may|might|must|cannot|can't|can’t|won't|won’t) (?:not |also |easily |never |still )?able to\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Able là tính từ nên sau will/would/should phải có 'be able to'; với can/could thì không lặp thêm 'able to'.",
+   "examples": [
+    {
+     "before": "will able to work",
+     "after": "will be able to work"
+    }
+   ],
+   "suggest": {
+    "fn": "fix_modal_able"
+   },
+   "evidence_dev": {
+    "hits_essay": 2,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.most-of-bare",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\bmost of (?:people|students|children|kids|parents|workers|employees|citizens|residents|consumers|customers|users|teenagers|adults|individuals|countries|cities|governments|companies|schools|universities|families|drivers|tourists|visitors|time)\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Nói chung chung thì dùng 'most + danh từ' (most people); chỉ dùng 'most of' khi sau đó có the/these/my/their.",
+   "examples": [
+    {
+     "before": "most of people",
+     "after": "most people"
+    }
+   ],
+   "suggest": {
+    "fn": "drop_of"
+   },
+   "evidence_dev": {
+    "hits_essay": 2,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.almost-bare",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\balmost (?:people|students|children|kids|parents|workers|employees|citizens|residents|consumers|customers|users|teenagers|adults|individuals|countries|cities|governments|companies|schools|universities|families|drivers|tourists|visitors)\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Almost là trạng từ, không đứng thẳng trước danh từ; dùng 'almost all people' hoặc 'most people'.",
+   "examples": [
+    {
+     "before": "almost people",
+     "after": "almost all people"
+    }
+   ],
+   "suggest": {
+    "fn": "almost_to_most"
+   },
+   "evidence_dev": {
+    "hits_essay": 1,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.too-much-plural",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\btoo much (?:people|students|children|kids|parents|workers|employees|cars|vehicles|problems|issues|reasons|countries|cities|companies|schools|hours|years|days|times|tourists|visitors|jobs|tasks|things|items|products|goods|buildings|houses|roads|books|choices|options|factors|changes|activities|rules|laws)\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Danh từ đếm được số nhiều đi với 'too many', không đi với 'too much'.",
+   "examples": [
+    {
+     "before": "too much cars",
+     "after": "too many cars"
+    }
+   ],
+   "suggest": {
+    "fn": "much_to_many"
+   },
+   "evidence_dev": {
+    "hits_essay": 0,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.avoid-enjoy-to",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:avoid(?:s|ed|ing)?|enjoy(?:s|ed|ing)?) to [a-z]{3,}\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Sau avoid và enjoy dùng động từ thêm -ing (avoid watching, enjoy spending), không dùng 'to + V'.",
+   "examples": [
+    {
+     "before": "avoid to watch",
+     "after": "avoid watching"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 2,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.pay-attention-prep",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\bpay(?:s|ed|ing)? (?:more |less |much |enough |close |great |little |no |their |our )?attention (?:on|for|about)\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Cụm chuẩn là 'pay attention to', không dùng on/for/about.",
+   "examples": [
+    {
+     "before": "pay attention on",
+     "after": "pay attention to"
+    }
+   ],
+   "suggest": {
+    "fn": "end_to"
+   },
+   "evidence_dev": {
+    "hits_essay": 1,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.impact-to",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:have|has|had|having) (?:a |an )?(?:[a-z-]+ ){0,2}(?:impact|impacts|effect|effects|influence|influences) to\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Impact/effect/influence đi với giới từ 'on', không đi với 'to'.",
+   "examples": [
+    {
+     "before": "has a strong impact to",
+     "after": "has a strong impact on"
+    }
+   ],
+   "suggest": {
+    "fn": "end_on"
+   },
+   "evidence_dev": {
+    "hits_essay": 1,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.adj-prep-trap",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:addicted (?:with|in|of|by)|famous (?:of|with|about)|aware (?:about|with|for)|proud (?:about|with|for)|interested (?:about|with|for))\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Tính từ này đi với giới từ cố định: addicted to, famous for, aware/proud of, interested in.",
+   "examples": [
+    {
+     "before": "addicted with phones",
+     "after": "addicted to phones"
+    }
+   ],
+   "suggest": {
+    "fn": "fix_adj_prep"
+   },
+   "evidence_dev": {
+    "hits_essay": 2,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.prefer-than",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\bprefer(?:s|red|ring)? (?:(?!rather\\b|more\\b|less\\b|better\\b|fewer\\b|higher\\b|lower\\b|longer\\b|greater\\b)[a-z'-]+ ){1,3}than\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Prefer đi với 'to' (prefer A to B) hoặc 'rather than' (prefer to walk rather than drive), không dùng một mình 'than'.",
+   "examples": [
+    {
+     "before": "prefer tea than coffee",
+     "after": "prefer tea to coffee"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 2,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.reason-is-because",
+   "tier": "lexical",
+   "severity": "warn",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\bthe (?:main |primary |major |first |second |key |only )?reason(?: why)? [^.!?\\n]{1,60} (?:is|was) because\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "'The reason ... is because' bị lặp nghĩa nguyên nhân; dùng 'The reason ... is that'.",
+   "examples": [
+    {
+     "before": "The main reason is because",
+     "after": "The main reason is that"
+    }
+   ],
+   "suggest": {
+    "fn": "because_to_that"
+   },
+   "evidence_dev": {
+    "hits_essay": 5,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "lex.one-of-most",
+   "tier": "lexical",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\bone of most\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Cấu trúc so sánh nhất cần mạo từ 'the': one of the most.",
+   "examples": [
+    {
+     "before": "one of most popular",
+     "after": "one of the most popular"
+    }
+   ],
+   "suggest": {
+    "fn": "insert_the_most"
+   },
+   "evidence_dev": {
+    "hits_essay": 0,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "syn.indefinite-sva",
+   "tier": "syntax",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "\\b(?:everyone|everybody|someone|somebody|anyone|anybody|nobody) (?:are|were)\\b|(?:(?<=[.!?;:]\\s)|(?<=\\n)|(?<=^)|(?<=, )|(?<=because )|(?<=although )|(?<=while )|(?<=since )|(?<=and )|(?<=but )|(?<=so ))(?:everyone|everybody|someone|somebody|anyone|anybody|nobody) have\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Các đại từ everyone/everybody/someone/anyone/nobody luôn chia động từ số ít (is/was/has).",
+   "examples": [
+    {
+     "before": "Everyone are ready.",
+     "after": "Everyone is ready."
+    }
+   ],
+   "suggest": {
+    "fn": "indefinite_sva_fix"
+   },
+   "evidence_dev": {
+    "hits_essay": 0,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "syn.there-have-has",
+   "tier": "syntax",
+   "severity": "error",
+   "matcher": {
+    "type": "regex",
+    "pattern": "(?:(?<=[.!?;:]\\s)|(?<=\\n)|(?<=^)|(?<=, )|(?<=that )|(?<=because )|(?<=although )|(?<=though )|(?<=while )|(?<=whereas )|(?<=since )|(?<=if )|(?<=when )|(?<=and )|(?<=but )|(?<=so ))there (?:have|has) (?:a|an|one|two|three|four|five|six|many|much|some|several|various|numerous|few|a lot of|lots of|no|too many|too much|so many|so much|more|fewer|less)\\b",
+    "case_sensitive": false
+   },
+   "explanation_vi": "Không dịch 'có' thành 'there have/has + danh từ'; dùng 'there is/are' (hoặc 'there have/has been').",
+   "examples": [
+    {
+     "before": "There have many cars.",
+     "after": "There are many cars."
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 0,
+    "hits_upgraded_text": 0,
+    "adjudicated_phase1": null,
+    "support": "low"
+   }
+  },
+  {
+   "rule_id": "diag.wall-of-text",
+   "tier": "diagnostic",
+   "severity": "info",
+   "matcher": {
+    "type": "diagnostic",
+    "fn": "wall_of_text"
+   },
+   "explanation_vi": "Có đoạn vượt 150 từ hoặc cả bài dồn thành một đoạn duy nhất; nên tách đoạn theo từng ý chính cho dễ đọc.",
+   "examples": [
+    {
+     "before": "Một đoạn 180 từ không ngắt dòng",
+     "after": "Tách thành các đoạn 60–110 từ"
+    }
+   ],
+   "evidence_dev": {
+    "hits_essay": 91,
+    "hits_upgraded_text": 1,
+    "adjudicated_phase1": null,
+    "support": "ok"
+   }
+  }
+ ],
+ "evidence_dev_total": {
+  "error": {
+   "rules": 56,
+   "hits_essay": 1666,
+   "hits_upgraded_text": 0
+  },
+  "warn": {
+   "rules": 14,
+   "hits_essay": 1203,
+   "hits_upgraded_text": 1
+  },
+  "info": {
+   "rules": 9,
+   "hits_essay": 1212,
+   "hits_upgraded_text": 14
+  }
+ }
+}

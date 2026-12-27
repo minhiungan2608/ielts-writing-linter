@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IELTS Writing Linter output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_type",
+    "rules_version",
+    "issues",
+    "diagnostics"
+  ],
+  "properties": {
+    "task_type": {
+      "enum": [
+        "TASK_1",
+        "TASK_2"
+      ]
+    },
+    "rules_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      },
+      "description": "Xếp theo start_char, không đè lên nhau."
+    },
+    "diagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "word_count",
+        "min_words",
+        "below_min_words",
+        "paragraph_count",
+        "sentence_count",
+        "avg_sentence_length",
+        "opening_linker_count",
+        "opening_linker_ratio",
+        "repeated_words",
+        "long_sentences",
+        "wall_of_text"
+      ],
+      "properties": {
+        "word_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min_words": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "below_min_words": {
+          "type": "boolean"
+        },
+        "paragraph_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sentence_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "avg_sentence_length": {
+          "type": "number",
+          "minimum": 0
+        },
+        "opening_linker_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "opening_linker_ratio": {
+          "type": "number",
+          "minimum": 0
+        },
+        "repeated_words": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/repeated_word"
+          }
+        },
+        "long_sentences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/long_sentence"
+          }
+        },
+        "wall_of_text": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "repeated_word": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "word",
+        "count",
+        "spans"
+      ],
+      "properties": {
+        "word": {
+          "type": "string",
+          "minLength": 4
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 4
+        },
+        "spans": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "long_sentence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start_char",
+        "end_char",
+        "word_count"
+      ],
+      "properties": {
+        "start_char": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_char": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "word_count": {
+          "type": "integer",
+          "minimum": 41
+        }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule_id",
+        "tier",
+        "severity",
+        "start_char",
+        "end_char",
+        "matched_text",
+        "suggestion",
+        "suggestions",
+        "auto_fix",
+        "explanation_vi"
+      ],
+      "properties": {
+        "rule_id": {
+          "type": "string",
+          "pattern": "^[a-z]+\\.[a-z-]+$"
+        },
+        "tier": {
+          "enum": [
+            "diagnostic",
+            "lexical",
+            "syntax"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warn",
+            "info"
+          ]
+        },
+        "start_char": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Offset theo ký tự Unicode, tính cả đầu."
+        },
+        "end_char": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Không tính ký tự này. Bằng start_char khi cảnh báo áp cho cả bài."
+        },
+        "matched_text": {
+          "type": "string"
+        },
+        "suggestion": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Chuỗi thay cho matched_text; null khi không chắc."
+        },
+        "suggestions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "uniqueItems": true
+        },
+        "auto_fix": {
+          "type": "boolean",
+          "description": "true khi severity là error và suggestion khác null."
+        },
+        "explanation_vi": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

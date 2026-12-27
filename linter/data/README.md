@@ -1,0 +1,3 @@
+- `rules_bank.json`: nguồn duy nhất cho 52 rule (pattern, mức độ, giải thích, gợi ý). `rules_bank.json` ở thư mục gốc là symlink tới file này.
+- `en_words.txt.gz`: từ thường viết thường, trích từ Hunspell/SCOWL `en_GB-large` và `en_US-large` 2020.12.07 (https://sourceforge.net/projects/wordlist/). Giữ nguyên ghi chú nguồn này khi phân phối lại.
+- `en_proper.txt.gz`: danh từ riêng viết hoa đầu từ (đã chuẩn hóa chữ thường, không trùng `en_words.txt.gz`), trích từ cùng nguồn Hunspell/SCOWL `en_GB-large` và `en_US-large` 2020.12.07.

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Writing Linter</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header>
+  <h1>IELTS Writing Linter</h1>
+  <fieldset class="tasks">
+    <legend class="sr">Loại bài</legend>
+    <label><input type="radio" name="task" value="TASK_1"> Task 1</label>
+    <label><input type="radio" name="task" value="TASK_2" checked> Task 2</label>
+  </fieldset>
+  <button id="sample" type="button">Bài mẫu</button>
+  <button id="clear" type="button">Xóa hết</button>
+</header>
+
+<main>
+  <section class="write" aria-label="Khung viết">
+    <dl id="stats"></dl>
+    <div class="paper">
+      <div id="mirror" aria-hidden="true"></div>
+      <textarea id="text" aria-label="Bài viết" placeholder="Gõ hoặc dán bài viết IELTS của bạn vào đây." spellcheck="false" autocomplete="off" autocapitalize="off" data-gramm="false" disabled></textarea>
+    </div>
+  </section>
+
+  <aside aria-label="Phân tích bài viết">
+    <div class="tabs" role="tablist" aria-label="Chế độ xem">
+      <button type="button" role="tab" id="tab-issues" data-tab="issues" aria-selected="true" aria-controls="panel-issues">Cảnh báo <b>0</b></button>
+      <button type="button" role="tab" id="tab-style" data-tab="style" aria-selected="false" aria-controls="panel-style">Từ lặp &amp; Câu dài <b>0</b></button>
+    </div>
+
+    <div id="panel-issues" class="panel" role="tabpanel" aria-labelledby="tab-issues">
+      <div class="filters" role="group" aria-label="Lọc theo mức độ">
+        <button type="button" data-level="error" aria-pressed="true">Lỗi <b>0</b></button>
+        <button type="button" data-level="warn" aria-pressed="true">Nên sửa <b>0</b></button>
+        <button type="button" data-level="info" aria-pressed="true">Văn phong <b>0</b></button>
+      </div>
+      <button id="fixall" type="button" hidden></button>
+      <ol id="issues"></ol>
+    </div>
+
+    <div id="panel-style" class="panel" role="tabpanel" aria-labelledby="tab-style" hidden>
+      <section class="card" aria-label="Từ lặp nhiều">
+        <h2>Từ lặp nhiều <span>(&ge; 4 lần)</span></h2>
+        <div id="repeats" class="chips"></div>
+        <p id="repeat-hint" class="hint" hidden></p>
+      </section>
+      <section class="card" aria-label="Câu dài">
+        <h2>Câu dài <span>(&gt; 40 từ)</span></h2>
+        <ol id="longsents"></ol>
+      </section>
+    </div>
+
+    <p id="status" role="status">Đang tải từ điển…</p>
+  </aside>
+</main>
+
+<footer>
+  <span>Chạy 100% cục bộ trên trình duyệt — bài viết của bạn không gửi lên máy chủ.</span>
+  <nav class="links" aria-label="Liên kết">
+    <a href="https://theieltsmyth.com" target="_blank" rel="noopener noreferrer">THE IELTS MYTH</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://github.com/minhiungan2608/ielts-writing-linter" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
+</footer>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

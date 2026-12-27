@@ -1,0 +1,859 @@
+{
+ "split": "dev",
+ "essays": 2284,
+ "rules_version": "0.2.0",
+ "share": {
+  "error": {
+   "alerts": {
+    "A": 1415,
+    "A*": 22,
+    "B": 229
+   },
+   "rules": {
+    "A": 45,
+    "A*": 1,
+    "B": 10
+   },
+   "browser_share": 0.8625
+  },
+  "warn": {
+   "alerts": {
+    "A": 1090,
+    "B": 113
+   },
+   "rules": {
+    "A": 13,
+    "B": 1
+   },
+   "browser_share": 0.9061
+  },
+  "info": {
+   "alerts": {
+    "A": 1193,
+    "B": 19
+   },
+   "rules": {
+    "A": 7,
+    "B": 2
+   },
+   "browser_share": 0.9843
+  }
+ },
+ "payload": {
+  "dictionary_with_zipf": {
+   "raw_kb": 1155.1,
+   "gzip_kb": 351.1
+  },
+  "proper_nouns_scowl": {
+   "raw_kb": 29.0,
+   "gzip_kb": 12.3
+  },
+  "rules_bank_slim": {
+   "raw_kb": 33.6,
+   "gzip_kb": 9.8
+  },
+  "total": {
+   "raw_kb": 1217.7,
+   "gzip_kb": 373.2
+  }
+ },
+ "dictionary_words": 117584,
+ "extra_common_words": 3739,
+ "spacy_model_mb": 14.5,
+ "js_regex_check": {
+  "patterns": 59,
+  "problems": {}
+ },
+ "rules": {
+  "lex.spelling": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "spacy",
+   "dev_alerts": 714,
+   "raw_full": 717,
+   "raw_without_model": 717,
+   "raw_same_span": 717,
+   "same_fix": 717
+  },
+  "lex.irregular-past": {
+   "group": "A*",
+   "severity": "error",
+   "matcher": "spacy",
+   "dev_alerts": 22,
+   "raw_full": 22,
+   "raw_without_model": 22,
+   "raw_same_span": 22,
+   "same_fix": 22
+  },
+  "lex.a-an": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 41,
+   "raw_full": 41,
+   "raw_without_model": 41,
+   "raw_same_span": 41,
+   "same_fix": 41
+  },
+  "lex.double-word": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 20,
+   "raw_full": 20,
+   "raw_without_model": 20,
+   "raw_same_span": 20,
+   "same_fix": 20
+  },
+  "lex.article-clash": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 6,
+   "raw_full": 6,
+   "raw_without_model": 6,
+   "raw_same_span": 6,
+   "same_fix": 6
+  },
+  "lex.uncountable-s": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 19,
+   "raw_full": 19,
+   "raw_without_model": 19,
+   "raw_same_span": 19,
+   "same_fix": 19
+  },
+  "lex.number-millions": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 69,
+   "raw_full": 69,
+   "raw_without_model": 69,
+   "raw_same_span": 69,
+   "same_fix": 69
+  },
+  "lex.fixed-phrase": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 52,
+   "raw_full": 52,
+   "raw_without_model": 52,
+   "raw_same_span": 52,
+   "same_fix": 52
+  },
+  "lex.reach-to": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 17,
+   "raw_full": 17,
+   "raw_without_model": 17,
+   "raw_same_span": 17,
+   "same_fix": 17
+  },
+  "lex.affect-effect": {
+   "group": "B",
+   "severity": "error",
+   "matcher": "spacy",
+   "dev_alerts": 2,
+   "raw_full": 2,
+   "raw_without_model": 1,
+   "raw_same_span": 1,
+   "same_fix": 1
+  },
+  "lex.follow-by": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 14,
+   "raw_full": 14,
+   "raw_without_model": 14,
+   "raw_same_span": 14,
+   "same_fix": 14
+  },
+  "lex.between-to": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 24,
+   "raw_full": 25,
+   "raw_without_model": 25,
+   "raw_same_span": 25,
+   "same_fix": 25
+  },
+  "lex.account-for": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 5,
+   "raw_full": 5,
+   "raw_without_model": 5,
+   "raw_same_span": 5,
+   "same_fix": 5
+  },
+  "lex.double-comparative": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 6,
+   "raw_full": 6,
+   "raw_without_model": 6,
+   "raw_same_span": 6,
+   "same_fix": 6
+  },
+  "lex.then-than": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 4,
+   "raw_full": 4,
+   "raw_without_model": 4,
+   "raw_same_span": 4,
+   "same_fix": 4
+  },
+  "lex.its-possessive": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 5,
+   "raw_full": 5,
+   "raw_without_model": 5,
+   "raw_same_span": 5,
+   "same_fix": 5
+  },
+  "lex.amount-plural": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 19,
+   "raw_full": 19,
+   "raw_without_model": 19,
+   "raw_same_span": 19,
+   "same_fix": 19
+  },
+  "lex.misform": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 26,
+   "raw_full": 26,
+   "raw_without_model": 26,
+   "raw_same_span": 26,
+   "same_fix": 26
+  },
+  "lex.table-chart": {
+   "group": "A",
+   "severity": "warn",
+   "matcher": "regex",
+   "dev_alerts": 9,
+   "raw_full": 9,
+   "raw_without_model": 9,
+   "raw_same_span": 9,
+   "same_fix": 9
+  },
+  "lex.informal": {
+   "group": "A",
+   "severity": "warn",
+   "matcher": "regex",
+   "dev_alerts": 154,
+   "raw_full": 154,
+   "raw_without_model": 154,
+   "raw_same_span": 154,
+   "same_fix": 154
+  },
+  "lex.contraction": {
+   "group": "A",
+   "severity": "warn",
+   "matcher": "regex",
+   "dev_alerts": 141,
+   "raw_full": 144,
+   "raw_without_model": 144,
+   "raw_same_span": 144,
+   "same_fix": 144
+  },
+  "lex.etc": {
+   "group": "A",
+   "severity": "info",
+   "matcher": "regex",
+   "dev_alerts": 46,
+   "raw_full": 47,
+   "raw_without_model": 47,
+   "raw_same_span": 47,
+   "same_fix": 47
+  },
+  "lex.given-chart": {
+   "group": "A",
+   "severity": "info",
+   "matcher": "regex",
+   "dev_alerts": 214,
+   "raw_full": 215,
+   "raw_without_model": 215,
+   "raw_same_span": 215,
+   "same_fix": 215
+  },
+  "lex.info-about": {
+   "group": "A",
+   "severity": "info",
+   "matcher": "regex",
+   "dev_alerts": 176,
+   "raw_full": 185,
+   "raw_without_model": 185,
+   "raw_same_span": 185,
+   "same_fix": 185
+  },
+  "lex.opinion-double": {
+   "group": "A",
+   "severity": "warn",
+   "matcher": "regex",
+   "dev_alerts": 24,
+   "raw_full": 24,
+   "raw_without_model": 24,
+   "raw_same_span": 24,
+   "same_fix": 24
+  },
+  "lex.redundant": {
+   "group": "A",
+   "severity": "warn",
+   "matcher": "regex",
+   "dev_alerts": 52,
+   "raw_full": 53,
+   "raw_without_model": 53,
+   "raw_same_span": 53,
+   "same_fix": 53
+  },
+  "lex.template": {
+   "group": "A",
+   "severity": "info",
+   "matcher": "regex",
+   "dev_alerts": 365,
+   "raw_full": 366,
+   "raw_without_model": 366,
+   "raw_same_span": 366,
+   "same_fix": 366
+  },
+  "orth.space-punct": {
+   "group": "A",
+   "severity": "warn",
+   "matcher": "regex",
+   "dev_alerts": 223,
+   "raw_full": 224,
+   "raw_without_model": 224,
+   "raw_same_span": 224,
+   "same_fix": 224
+  },
+  "orth.missing-space": {
+   "group": "A",
+   "severity": "warn",
+   "matcher": "regex",
+   "dev_alerts": 364,
+   "raw_full": 371,
+   "raw_without_model": 371,
+   "raw_same_span": 371,
+   "same_fix": 371
+  },
+  "orth.lower-i": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 28,
+   "raw_full": 28,
+   "raw_without_model": 28,
+   "raw_same_span": 28,
+   "same_fix": 28
+  },
+  "orth.proper-noun": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 35,
+   "raw_full": 35,
+   "raw_without_model": 35,
+   "raw_same_span": 35,
+   "same_fix": 35
+  },
+  "orth.sentence-case": {
+   "group": "A",
+   "severity": "warn",
+   "matcher": "regex",
+   "dev_alerts": 64,
+   "raw_full": 66,
+   "raw_without_model": 66,
+   "raw_same_span": 66,
+   "same_fix": 66
+  },
+  "orth.decimal-comma": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 59,
+   "raw_full": 59,
+   "raw_without_model": 59,
+   "raw_same_span": 59,
+   "same_fix": 59
+  },
+  "orth.age-hyphen": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 15,
+   "raw_full": 15,
+   "raw_without_model": 15,
+   "raw_same_span": 15,
+   "same_fix": 15
+  },
+  "syn.sva-noun": {
+   "group": "B",
+   "severity": "warn",
+   "matcher": "spacy",
+   "dev_alerts": 113,
+   "raw_full": 115,
+   "raw_without_model": 0,
+   "raw_same_span": 0,
+   "same_fix": 0
+  },
+  "syn.sva-pronoun": {
+   "group": "B",
+   "severity": "error",
+   "matcher": "spacy",
+   "dev_alerts": 16,
+   "raw_full": 16,
+   "raw_without_model": 0,
+   "raw_same_span": 0,
+   "same_fix": 0
+  },
+  "syn.number-of-verb": {
+   "group": "B",
+   "severity": "error",
+   "matcher": "spacy",
+   "dev_alerts": 8,
+   "raw_full": 8,
+   "raw_without_model": 0,
+   "raw_same_span": 0,
+   "same_fix": 0
+  },
+  "syn.there-be": {
+   "group": "B",
+   "severity": "error",
+   "matcher": "spacy",
+   "dev_alerts": 8,
+   "raw_full": 8,
+   "raw_without_model": 0,
+   "raw_same_span": 0,
+   "same_fix": 0
+  },
+  "syn.one-of": {
+   "group": "B",
+   "severity": "error",
+   "matcher": "spacy",
+   "dev_alerts": 8,
+   "raw_full": 8,
+   "raw_without_model": 0,
+   "raw_same_span": 0,
+   "same_fix": 0
+  },
+  "syn.det-noun": {
+   "group": "B",
+   "severity": "error",
+   "matcher": "spacy",
+   "dev_alerts": 71,
+   "raw_full": 72,
+   "raw_without_model": 0,
+   "raw_same_span": 0,
+   "same_fix": 0
+  },
+  "syn.modal-base": {
+   "group": "B",
+   "severity": "error",
+   "matcher": "spacy",
+   "dev_alerts": 26,
+   "raw_full": 26,
+   "raw_without_model": 0,
+   "raw_same_span": 0,
+   "same_fix": 0
+  },
+  "syn.be-intransitive": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "spacy",
+   "dev_alerts": 20,
+   "raw_full": 20,
+   "raw_without_model": 20,
+   "raw_same_span": 20,
+   "same_fix": 20
+  },
+  "syn.linker-comma": {
+   "group": "A",
+   "severity": "warn",
+   "matcher": "regex",
+   "dev_alerts": 52,
+   "raw_full": 52,
+   "raw_without_model": 52,
+   "raw_same_span": 52,
+   "same_fix": 52
+  },
+  "syn.linker-splice": {
+   "group": "B",
+   "severity": "error",
+   "matcher": "spacy",
+   "dev_alerts": 51,
+   "raw_full": 52,
+   "raw_without_model": 0,
+   "raw_same_span": 0,
+   "same_fix": 0
+  },
+  "syn.comma-splice": {
+   "group": "B",
+   "severity": "info",
+   "matcher": "spacy",
+   "dev_alerts": 19,
+   "raw_full": 19,
+   "raw_without_model": 0,
+   "raw_same_span": 0,
+   "same_fix": 0
+  },
+  "syn.fragment": {
+   "group": "B",
+   "severity": "error",
+   "matcher": "spacy",
+   "dev_alerts": 23,
+   "raw_full": 28,
+   "raw_without_model": 0,
+   "raw_same_span": 0,
+   "same_fix": 0
+  },
+  "syn.double-conj": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 1,
+   "raw_full": 1,
+   "raw_without_model": 1,
+   "raw_same_span": 1,
+   "same_fix": 1
+  },
+  "syn.despite-clause": {
+   "group": "B",
+   "severity": "info",
+   "matcher": "spacy",
+   "dev_alerts": 0,
+   "raw_full": 0,
+   "raw_without_model": 0,
+   "raw_same_span": 0,
+   "same_fix": 0
+  },
+  "diag.percent-point": {
+   "group": "A",
+   "severity": "warn",
+   "matcher": "diagnostic",
+   "dev_alerts": 1,
+   "raw_full": 1,
+   "raw_without_model": 1,
+   "raw_same_span": 1,
+   "same_fix": 1
+  },
+  "diag.linker-repeat": {
+   "group": "A",
+   "severity": "info",
+   "matcher": "diagnostic",
+   "dev_alerts": 20,
+   "raw_full": 21,
+   "raw_without_model": 21,
+   "raw_same_span": 21,
+   "same_fix": 21
+  },
+  "diag.linker-density": {
+   "group": "A",
+   "severity": "info",
+   "matcher": "diagnostic",
+   "dev_alerts": 281,
+   "raw_full": 281,
+   "raw_without_model": 281,
+   "raw_same_span": 281,
+   "same_fix": 281
+  },
+  "diag.length": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "diagnostic",
+   "dev_alerts": 188,
+   "raw_full": 188,
+   "raw_without_model": 188,
+   "raw_same_span": 188,
+   "same_fix": 188
+  },
+  "lex.uncountable-verb": {
+   "group": "B",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 16,
+   "raw_full": 16,
+   "raw_without_model": 17,
+   "raw_same_span": 16,
+   "same_fix": 16
+  },
+  "syn.because-so": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 1,
+   "raw_full": 1,
+   "raw_without_model": 1,
+   "raw_same_span": 1,
+   "same_fix": 1
+  },
+  "lex.repeat-again": {
+   "group": "A",
+   "severity": "warn",
+   "matcher": "regex",
+   "dev_alerts": 1,
+   "raw_full": 1,
+   "raw_without_model": 1,
+   "raw_same_span": 1,
+   "same_fix": 1
+  },
+  "lex.more-and-more-comp": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 3,
+   "raw_full": 3,
+   "raw_without_model": 3,
+   "raw_same_span": 3,
+   "same_fix": 3
+  },
+  "lex.opinion-prep": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 3,
+   "raw_full": 3,
+   "raw_without_model": 3,
+   "raw_same_span": 3,
+   "same_fix": 3
+  },
+  "lex.explain-person": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 1,
+   "raw_full": 1,
+   "raw_without_model": 1,
+   "raw_same_span": 1,
+   "same_fix": 1
+  },
+  "lex.cope-up": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 0,
+   "raw_full": 0,
+   "raw_without_model": 0,
+   "raw_same_span": 0,
+   "same_fix": 0
+  },
+  "lex.role-for": {
+   "group": "A",
+   "severity": "warn",
+   "matcher": "regex",
+   "dev_alerts": 0,
+   "raw_full": 0,
+   "raw_without_model": 0,
+   "raw_same_span": 0,
+   "same_fix": 0
+  },
+  "lex.lack-of-verb": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 1,
+   "raw_full": 1,
+   "raw_without_model": 1,
+   "raw_same_span": 1,
+   "same_fix": 1
+  },
+  "lex.comprise-of": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 3,
+   "raw_full": 3,
+   "raw_without_model": 3,
+   "raw_same_span": 3,
+   "same_fix": 3
+  },
+  "lex.do-mistake": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 0,
+   "raw_full": 0,
+   "raw_without_model": 0,
+   "raw_same_span": 0,
+   "same_fix": 0
+  },
+  "lex.marry-with": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 0,
+   "raw_full": 0,
+   "raw_without_model": 0,
+   "raw_same_span": 0,
+   "same_fix": 0
+  },
+  "lex.be-agree": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 3,
+   "raw_full": 3,
+   "raw_without_model": 3,
+   "raw_same_span": 3,
+   "same_fix": 3
+  },
+  "lex.modal-able": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 2,
+   "raw_full": 2,
+   "raw_without_model": 2,
+   "raw_same_span": 2,
+   "same_fix": 2
+  },
+  "lex.most-of-bare": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 2,
+   "raw_full": 2,
+   "raw_without_model": 2,
+   "raw_same_span": 2,
+   "same_fix": 2
+  },
+  "lex.almost-bare": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 1,
+   "raw_full": 1,
+   "raw_without_model": 1,
+   "raw_same_span": 1,
+   "same_fix": 1
+  },
+  "lex.too-much-plural": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 0,
+   "raw_full": 0,
+   "raw_without_model": 0,
+   "raw_same_span": 0,
+   "same_fix": 0
+  },
+  "lex.avoid-enjoy-to": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 2,
+   "raw_full": 2,
+   "raw_without_model": 2,
+   "raw_same_span": 2,
+   "same_fix": 2
+  },
+  "lex.pay-attention-prep": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 1,
+   "raw_full": 1,
+   "raw_without_model": 1,
+   "raw_same_span": 1,
+   "same_fix": 1
+  },
+  "lex.impact-to": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 1,
+   "raw_full": 1,
+   "raw_without_model": 1,
+   "raw_same_span": 1,
+   "same_fix": 1
+  },
+  "lex.adj-prep-trap": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 2,
+   "raw_full": 2,
+   "raw_without_model": 2,
+   "raw_same_span": 2,
+   "same_fix": 2
+  },
+  "lex.prefer-than": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 2,
+   "raw_full": 2,
+   "raw_without_model": 2,
+   "raw_same_span": 2,
+   "same_fix": 2
+  },
+  "lex.reason-is-because": {
+   "group": "A",
+   "severity": "warn",
+   "matcher": "regex",
+   "dev_alerts": 5,
+   "raw_full": 5,
+   "raw_without_model": 5,
+   "raw_same_span": 5,
+   "same_fix": 5
+  },
+  "lex.one-of-most": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 0,
+   "raw_full": 0,
+   "raw_without_model": 0,
+   "raw_same_span": 0,
+   "same_fix": 0
+  },
+  "syn.indefinite-sva": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 0,
+   "raw_full": 0,
+   "raw_without_model": 0,
+   "raw_same_span": 0,
+   "same_fix": 0
+  },
+  "syn.there-have-has": {
+   "group": "A",
+   "severity": "error",
+   "matcher": "regex",
+   "dev_alerts": 0,
+   "raw_full": 0,
+   "raw_without_model": 0,
+   "raw_same_span": 0,
+   "same_fix": 0
+  },
+  "diag.wall-of-text": {
+   "group": "A",
+   "severity": "info",
+   "matcher": "diagnostic",
+   "dev_alerts": 91,
+   "raw_full": 91,
+   "raw_without_model": 91,
+   "raw_same_span": 91,
+   "same_fix": 91
+  }
+ }
+}

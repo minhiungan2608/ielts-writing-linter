@@ -1,0 +1,589 @@
+{
+ "split": "dev",
+ "method": "ERRANT all-split; coverage đo 5-fold theo bài; micro: <=40 token, đổi <=5 token và <=34% câu; tight: đổi <=2 token",
+ "all_teacher_edits": 24739,
+ "micro_share": 0.088,
+ "tight_share": 0.0501,
+ "micro": {
+  "edits": 2178,
+  "essays": 1233,
+  "token_ops": 5369,
+  "distinct_tags": 1708,
+  "tags_seen_once": 1203,
+  "by_operation": {
+   "$REPLACE": {
+    "n": 2472,
+    "share": 0.4604
+   },
+   "$DELETE": {
+    "n": 1230,
+    "share": 0.2291
+   },
+   "$APPEND": {
+    "n": 1152,
+    "share": 0.2146
+   },
+   "$TRANSFORM_AGREEMENT": {
+    "n": 215,
+    "share": 0.04
+   },
+   "$TRANSFORM_VERB": {
+    "n": 207,
+    "share": 0.0386
+   },
+   "$TRANSFORM_CASE": {
+    "n": 93,
+    "share": 0.0173
+   }
+  },
+  "by_language_family": {
+   "chọn từ / diễn đạt": {
+    "n": 3049,
+    "share": 0.5679
+   },
+   "mạo từ / từ hạn định": {
+    "n": 531,
+    "share": 0.0989
+   },
+   "giới từ": {
+    "n": 495,
+    "share": 0.0922
+   },
+   "dấu câu / viết hoa": {
+    "n": 458,
+    "share": 0.0853
+   },
+   "chia động từ": {
+    "n": 362,
+    "share": 0.0674
+   },
+   "số nhiều / sở hữu": {
+    "n": 246,
+    "share": 0.0458
+   },
+   "từ loại": {
+    "n": 103,
+    "share": 0.0192
+   },
+   "chính tả": {
+    "n": 85,
+    "share": 0.0158
+   },
+   "trật tự từ": {
+    "n": 40,
+    "share": 0.0075
+   }
+  },
+  "coverage": {
+   "top_200": {
+    "tag_coverage_heldout": 0.6003,
+    "full_edit_coverage_heldout": 0.3398,
+    "tag_coverage_in_sample": 0.6489,
+    "avg_vocab_used": 200
+   },
+   "top_500": {
+    "tag_coverage_heldout": 0.6731,
+    "full_edit_coverage_heldout": 0.4224,
+    "tag_coverage_in_sample": 0.7741,
+    "avg_vocab_used": 500
+   },
+   "top_1000": {
+    "tag_coverage_heldout": 0.7154,
+    "full_edit_coverage_heldout": 0.4821,
+    "tag_coverage_in_sample": 0.8681,
+    "avg_vocab_used": 1000
+   },
+   "top_2000": {
+    "tag_coverage_heldout": 0.7545,
+    "full_edit_coverage_heldout": 0.5372,
+    "tag_coverage_in_sample": 1.0,
+    "avg_vocab_used": 1456
+   },
+   "top_5000": {
+    "tag_coverage_heldout": 0.7545,
+    "full_edit_coverage_heldout": 0.5372,
+    "tag_coverage_in_sample": 1.0,
+    "avg_vocab_used": 1456
+   }
+  },
+  "top_40_tags": [
+   [
+    "$DELETE",
+    1230
+   ],
+   [
+    "$APPEND_,",
+    162
+   ],
+   [
+    "$TRANSFORM_AGREEMENT_PLURAL",
+    138
+   ],
+   [
+    "$APPEND_the",
+    130
+   ],
+   [
+    "$TRANSFORM_AGREEMENT_SINGULAR",
+    77
+   ],
+   [
+    "$APPEND_a",
+    72
+   ],
+   [
+    "$REPLACE_in",
+    52
+   ],
+   [
+    "$TRANSFORM_CASE_CAPITAL",
+    51
+   ],
+   [
+    "$TRANSFORM_VERB_VBZ_VBP",
+    48
+   ],
+   [
+    "$REPLACE_and",
+    46
+   ],
+   [
+    "$TRANSFORM_CASE_LOWER",
+    40
+   ],
+   [
+    "$REPLACE_to",
+    38
+   ],
+   [
+    "$REPLACE_of",
+    35
+   ],
+   [
+    "$APPEND_-",
+    35
+   ],
+   [
+    "$REPLACE_the",
+    34
+   ],
+   [
+    "$REPLACE_,",
+    33
+   ],
+   [
+    "$REPLACE_for",
+    31
+   ],
+   [
+    "$APPEND_of",
+    31
+   ],
+   [
+    "$TRANSFORM_VERB_VBP_VBZ",
+    31
+   ],
+   [
+    "$REPLACE_a",
+    25
+   ],
+   [
+    "$APPEND_to",
+    22
+   ],
+   [
+    "$REPLACE_at",
+    20
+   ],
+   [
+    "$APPEND_that",
+    19
+   ],
+   [
+    "$REPLACE_on",
+    18
+   ],
+   [
+    "$REPLACE_that",
+    18
+   ],
+   [
+    "$REPLACE_with",
+    17
+   ],
+   [
+    "$TRANSFORM_VERB_VB_VBG",
+    16
+   ],
+   [
+    "$REPLACE_which",
+    16
+   ],
+   [
+    "$APPEND_and",
+    16
+   ],
+   [
+    "$REPLACE_was",
+    14
+   ],
+   [
+    "$REPLACE_it",
+    13
+   ],
+   [
+    "$TRANSFORM_VERB_VBP_VBD",
+    13
+   ],
+   [
+    "$REPLACE_by",
+    13
+   ],
+   [
+    "$TRANSFORM_VERB_VBG_VB",
+    13
+   ],
+   [
+    "$REPLACE_proportion",
+    12
+   ],
+   [
+    "$APPEND_are",
+    12
+   ],
+   [
+    "$APPEND_has",
+    12
+   ],
+   [
+    "$REPLACE_people",
+    12
+   ],
+   [
+    "$REPLACE_number",
+    12
+   ],
+   [
+    "$REPLACE_not",
+    11
+   ]
+  ]
+ },
+ "tight": {
+  "edits": 1240,
+  "essays": 827,
+  "token_ops": 1795,
+  "distinct_tags": 792,
+  "tags_seen_once": 612,
+  "by_operation": {
+   "$REPLACE": {
+    "n": 950,
+    "share": 0.5292
+   },
+   "$APPEND": {
+    "n": 332,
+    "share": 0.185
+   },
+   "$DELETE": {
+    "n": 310,
+    "share": 0.1727
+   },
+   "$TRANSFORM_AGREEMENT": {
+    "n": 96,
+    "share": 0.0535
+   },
+   "$TRANSFORM_VERB": {
+    "n": 85,
+    "share": 0.0474
+   },
+   "$TRANSFORM_CASE": {
+    "n": 22,
+    "share": 0.0123
+   }
+  },
+  "by_language_family": {
+   "chọn từ / diễn đạt": {
+    "n": 976,
+    "share": 0.5437
+   },
+   "mạo từ / từ hạn định": {
+    "n": 190,
+    "share": 0.1058
+   },
+   "giới từ": {
+    "n": 157,
+    "share": 0.0875
+   },
+   "chia động từ": {
+    "n": 139,
+    "share": 0.0774
+   },
+   "dấu câu / viết hoa": {
+    "n": 139,
+    "share": 0.0774
+   },
+   "số nhiều / sở hữu": {
+    "n": 106,
+    "share": 0.0591
+   },
+   "từ loại": {
+    "n": 47,
+    "share": 0.0262
+   },
+   "chính tả": {
+    "n": 37,
+    "share": 0.0206
+   },
+   "trật tự từ": {
+    "n": 4,
+    "share": 0.0022
+   }
+  },
+  "coverage": {
+   "top_200": {
+    "tag_coverage_heldout": 0.546,
+    "full_edit_coverage_heldout": 0.4387,
+    "tag_coverage_in_sample": 0.6702,
+    "avg_vocab_used": 200
+   },
+   "top_500": {
+    "tag_coverage_heldout": 0.6006,
+    "full_edit_coverage_heldout": 0.4968,
+    "tag_coverage_in_sample": 0.8373,
+    "avg_vocab_used": 500
+   },
+   "top_1000": {
+    "tag_coverage_heldout": 0.6368,
+    "full_edit_coverage_heldout": 0.5331,
+    "tag_coverage_in_sample": 1.0,
+    "avg_vocab_used": 666
+   },
+   "top_2000": {
+    "tag_coverage_heldout": 0.6368,
+    "full_edit_coverage_heldout": 0.5331,
+    "tag_coverage_in_sample": 1.0,
+    "avg_vocab_used": 666
+   },
+   "top_5000": {
+    "tag_coverage_heldout": 0.6368,
+    "full_edit_coverage_heldout": 0.5331,
+    "tag_coverage_in_sample": 1.0,
+    "avg_vocab_used": 666
+   }
+  },
+  "top_40_tags": [
+   [
+    "$DELETE",
+    310
+   ],
+   [
+    "$TRANSFORM_AGREEMENT_PLURAL",
+    65
+   ],
+   [
+    "$APPEND_the",
+    56
+   ],
+   [
+    "$APPEND_,",
+    46
+   ],
+   [
+    "$TRANSFORM_AGREEMENT_SINGULAR",
+    31
+   ],
+   [
+    "$APPEND_a",
+    28
+   ],
+   [
+    "$TRANSFORM_VERB_VBZ_VBP",
+    23
+   ],
+   [
+    "$APPEND_-",
+    20
+   ],
+   [
+    "$REPLACE_in",
+    19
+   ],
+   [
+    "$REPLACE_of",
+    15
+   ],
+   [
+    "$REPLACE_for",
+    15
+   ],
+   [
+    "$TRANSFORM_CASE_LOWER",
+    14
+   ],
+   [
+    "$REPLACE_on",
+    12
+   ],
+   [
+    "$REPLACE_and",
+    12
+   ],
+   [
+    "$REPLACE_,",
+    12
+   ],
+   [
+    "$TRANSFORM_VERB_VBP_VBZ",
+    10
+   ],
+   [
+    "$TRANSFORM_VERB_VB_VBG",
+    9
+   ],
+   [
+    "$APPEND_has",
+    8
+   ],
+   [
+    "$REPLACE_with",
+    8
+   ],
+   [
+    "$REPLACE_at",
+    7
+   ],
+   [
+    "$REPLACE_a",
+    7
+   ],
+   [
+    "$REPLACE_;",
+    7
+   ],
+   [
+    "$REPLACE_people",
+    6
+   ],
+   [
+    "$REPLACE_about",
+    6
+   ],
+   [
+    "$TRANSFORM_VERB_VBP_VBD",
+    6
+   ],
+   [
+    "$REPLACE_number",
+    6
+   ],
+   [
+    "$TRANSFORM_CASE_CAPITAL",
+    6
+   ],
+   [
+    "$APPEND_that",
+    6
+   ],
+   [
+    "$REPLACE_the",
+    6
+   ],
+   [
+    "$APPEND_of",
+    6
+   ],
+   [
+    "$APPEND_to",
+    6
+   ],
+   [
+    "$REPLACE_these",
+    6
+   ],
+   [
+    "$REPLACE_that",
+    6
+   ],
+   [
+    "$APPEND_.",
+    5
+   ],
+   [
+    "$APPEND_\n\n",
+    5
+   ],
+   [
+    "$REPLACE_compares",
+    5
+   ],
+   [
+    "$REPLACE_has",
+    5
+   ],
+   [
+    "$REPLACE_it",
+    5
+   ],
+   [
+    "$REPLACE_between",
+    5
+   ],
+   [
+    "$REPLACE_In",
+    5
+   ]
+  ]
+ },
+ "v011_overlap_with_micro_ops": {
+  "TẤT CẢ": {
+   "ops": 5346,
+   "touched_by_error_or_warn": 0.0299,
+   "touched_by_browser_rules": 0.0206
+  },
+  "chọn từ / diễn đạt": {
+   "ops": 3049,
+   "touched_by_error_or_warn": 0.0171,
+   "touched_by_browser_rules": 0.0138
+  },
+  "mạo từ / từ hạn định": {
+   "ops": 531,
+   "touched_by_error_or_warn": 0.0169,
+   "touched_by_browser_rules": 0.0132
+  },
+  "giới từ": {
+   "ops": 495,
+   "touched_by_error_or_warn": 0.0182,
+   "touched_by_browser_rules": 0.0162
+  },
+  "dấu câu / viết hoa": {
+   "ops": 458,
+   "touched_by_error_or_warn": 0.0328,
+   "touched_by_browser_rules": 0.0175
+  },
+  "chia động từ": {
+   "ops": 362,
+   "touched_by_error_or_warn": 0.0552,
+   "touched_by_browser_rules": 0.0055
+  },
+  "số nhiều / sở hữu": {
+   "ops": 246,
+   "touched_by_error_or_warn": 0.061,
+   "touched_by_browser_rules": 0.0244
+  },
+  "từ loại": {
+   "ops": 103,
+   "touched_by_error_or_warn": 0.0777,
+   "touched_by_browser_rules": 0.068
+  },
+  "chính tả": {
+   "ops": 85,
+   "touched_by_error_or_warn": 0.3529,
+   "touched_by_browser_rules": 0.3529
+  },
+  "trật tự từ": {
+   "ops": 17,
+   "touched_by_error_or_warn": 0.1176,
+   "touched_by_browser_rules": 0.0
+  }
+ }
+}

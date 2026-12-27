@@ -1,0 +1,379 @@
+{
+ "linter_sha256_16": "05c00149801c5639",
+ "rules_version": "0.1.0",
+ "levels": {
+  "A": {
+   "docs": 130,
+   "words": 16687,
+   "docs_with_error_excl_length": 71,
+   "edited_char_share": 0.162,
+   "alerts": {
+    "error/diag.length": {
+     "n": 121,
+     "hit": 0,
+     "same_fix": 0
+    },
+    "error/lex.spelling": {
+     "n": 109,
+     "hit": 109,
+     "same_fix": 81
+    },
+    "error/other": {
+     "n": 85,
+     "hit": 82,
+     "same_fix": 55
+    },
+    "warn/other": {
+     "n": 364,
+     "hit": 249,
+     "same_fix": 100
+    },
+    "info/other": {
+     "n": 26,
+     "hit": 15,
+     "same_fix": 0
+    }
+   }
+  },
+  "B": {
+   "docs": 100,
+   "words": 21134,
+   "docs_with_error_excl_length": 44,
+   "edited_char_share": 0.101,
+   "alerts": {
+    "error/diag.length": {
+     "n": 79,
+     "hit": 0,
+     "same_fix": 0
+    },
+    "error/lex.spelling": {
+     "n": 57,
+     "hit": 57,
+     "same_fix": 53
+    },
+    "error/other": {
+     "n": 28,
+     "hit": 27,
+     "same_fix": 5
+    },
+    "warn/other": {
+     "n": 261,
+     "hit": 145,
+     "same_fix": 66
+    },
+    "info/other": {
+     "n": 20,
+     "hit": 3,
+     "same_fix": 0
+    }
+   }
+  },
+  "C": {
+   "docs": 70,
+   "words": 19025,
+   "docs_with_error_excl_length": 22,
+   "edited_char_share": 0.045,
+   "alerts": {
+    "error/diag.length": {
+     "n": 40,
+     "hit": 0,
+     "same_fix": 0
+    },
+    "error/lex.spelling": {
+     "n": 32,
+     "hit": 30,
+     "same_fix": 26
+    },
+    "error/other": {
+     "n": 10,
+     "hit": 7,
+     "same_fix": 2
+    },
+    "warn/other": {
+     "n": 156,
+     "hit": 39,
+     "same_fix": 12
+    },
+    "info/other": {
+     "n": 18,
+     "hit": 6,
+     "same_fix": 0
+    }
+   }
+  },
+  "N": {
+   "docs": 50,
+   "words": 20604,
+   "docs_with_error_excl_length": 34,
+   "edited_char_share": 0.034,
+   "alerts": {
+    "error/diag.length": {
+     "n": 3,
+     "hit": 0,
+     "same_fix": 0
+    },
+    "error/lex.spelling": {
+     "n": 70,
+     "hit": 69,
+     "same_fix": 59
+    },
+    "error/other": {
+     "n": 15,
+     "hit": 14,
+     "same_fix": 3
+    },
+    "warn/other": {
+     "n": 50,
+     "hit": 12,
+     "same_fix": 4
+    },
+    "info/other": {
+     "n": 13,
+     "hit": 4,
+     "same_fix": 0
+    }
+   }
+  }
+ },
+ "rules": {
+  "lex.contraction/warn": {
+   "n": 369,
+   "hit": 53,
+   "A": 119,
+   "B": 109,
+   "C": 112,
+   "N": 29
+  },
+  "lex.spelling/error": {
+   "n": 268,
+   "hit": 265,
+   "A": 109,
+   "B": 57,
+   "C": 32,
+   "N": 70
+  },
+  "diag.length/error": {
+   "n": 243,
+   "hit": 0,
+   "A": 121,
+   "B": 79,
+   "C": 40,
+   "N": 3
+  },
+  "orth.missing-space/warn": {
+   "n": 223,
+   "hit": 221,
+   "A": 134,
+   "B": 77,
+   "C": 12
+  },
+  "orth.space-punct/warn": {
+   "n": 86,
+   "hit": 76,
+   "A": 45,
+   "B": 28,
+   "C": 4,
+   "N": 9
+  },
+  "lex.informal/warn": {
+   "n": 63,
+   "hit": 15,
+   "A": 25,
+   "B": 19,
+   "C": 18,
+   "N": 1
+  },
+  "orth.lower-i/error": {
+   "n": 52,
+   "hit": 51,
+   "A": 51,
+   "B": 1
+  },
+  "orth.sentence-case/warn": {
+   "n": 40,
+   "hit": 33,
+   "A": 25,
+   "B": 12,
+   "N": 3
+  },
+  "syn.comma-splice/info": {
+   "n": 33,
+   "hit": 23,
+   "A": 16,
+   "B": 2,
+   "C": 9,
+   "N": 6
+  },
+  "lex.etc/info": {
+   "n": 30,
+   "hit": 5,
+   "A": 8,
+   "B": 10,
+   "C": 6,
+   "N": 6
+  },
+  "syn.sva-noun/warn": {
+   "n": 25,
+   "hit": 23,
+   "A": 9,
+   "B": 8,
+   "C": 6,
+   "N": 2
+  },
+  "syn.linker-comma/warn": {
+   "n": 23,
+   "hit": 23,
+   "A": 6,
+   "B": 7,
+   "C": 4,
+   "N": 6
+  },
+  "syn.modal-base/error": {
+   "n": 11,
+   "hit": 8,
+   "A": 5,
+   "B": 3,
+   "C": 2,
+   "N": 1
+  },
+  "syn.det-noun/error": {
+   "n": 10,
+   "hit": 9,
+   "A": 5,
+   "B": 3,
+   "C": 2
+  },
+  "lex.double-word/error": {
+   "n": 10,
+   "hit": 9,
+   "A": 4,
+   "B": 1,
+   "C": 1,
+   "N": 4
+  },
+  "syn.fragment/error": {
+   "n": 8,
+   "hit": 8,
+   "A": 2,
+   "B": 2,
+   "N": 4
+  },
+  "syn.sva-pronoun/error": {
+   "n": 7,
+   "hit": 7,
+   "A": 3,
+   "B": 4
+  },
+  "orth.proper-noun/error": {
+   "n": 7,
+   "hit": 7,
+   "A": 3,
+   "B": 1,
+   "C": 1,
+   "N": 2
+  },
+  "lex.template/info": {
+   "n": 6,
+   "hit": 0,
+   "A": 1,
+   "B": 3,
+   "C": 2
+  },
+  "lex.fixed-phrase/error": {
+   "n": 6,
+   "hit": 6,
+   "B": 3,
+   "C": 2,
+   "N": 1
+  },
+  "lex.a-an/error": {
+   "n": 5,
+   "hit": 5,
+   "A": 3,
+   "B": 2
+  },
+  "lex.misform/error": {
+   "n": 5,
+   "hit": 4,
+   "A": 1,
+   "B": 3,
+   "N": 1
+  },
+  "syn.linker-splice/error": {
+   "n": 4,
+   "hit": 4,
+   "A": 2,
+   "B": 1,
+   "N": 1
+  },
+  "diag.linker-density/info": {
+   "n": 4,
+   "hit": 0,
+   "A": 1,
+   "B": 3
+  },
+  "syn.one-of/error": {
+   "n": 3,
+   "hit": 3,
+   "A": 2,
+   "C": 1
+  },
+  "syn.be-intransitive/error": {
+   "n": 3,
+   "hit": 3,
+   "A": 1,
+   "B": 2
+  },
+  "diag.linker-repeat/info": {
+   "n": 3,
+   "hit": 0,
+   "B": 2,
+   "N": 1
+  },
+  "syn.there-be/error": {
+   "n": 2,
+   "hit": 1,
+   "A": 2
+  },
+  "lex.opinion-double/warn": {
+   "n": 1,
+   "hit": 1,
+   "A": 1
+  },
+  "lex.double-comparative/error": {
+   "n": 1,
+   "hit": 1,
+   "A": 1
+  },
+  "lex.number-millions/error": {
+   "n": 1,
+   "hit": 1,
+   "B": 1
+  },
+  "lex.redundant/warn": {
+   "n": 1,
+   "hit": 0,
+   "B": 1
+  },
+  "lex.uncountable-s/error": {
+   "n": 1,
+   "hit": 1,
+   "B": 1
+  },
+  "lex.amount-plural/error": {
+   "n": 1,
+   "hit": 1,
+   "C": 1
+  },
+  "lex.info-about/info": {
+   "n": 1,
+   "hit": 0,
+   "C": 1
+  },
+  "lex.article-clash/error": {
+   "n": 1,
+   "hit": 1,
+   "N": 1
+  }
+ }
+}
