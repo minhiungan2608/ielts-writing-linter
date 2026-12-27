@@ -14,11 +14,11 @@ const SAMPLES = {
 Firstly, many students don't know how to cope up with daily pressure when teachers give them too much informations, and they often do a mistake when they try to finish tasks alone. Even though schools maked important changes recently, digital skills are reaching to millions of workers worldwide, so people must keep learning. Moreover, when governments fail to invest properly in rural schools where families lack reliable internet access and affordable devices, young people in remote towns cannot compete fairly with urban students who enjoy modern laboratories, trained mentors, and abundant study materials throughout the school year.
 
 In conclusion, there have many important reasons why people and students need balanced support; it’s clear that better planning will bring important progress.`,
-  TASK_1: `The table chart compares household electricity use across four towns between 2010 to 2020. Overall, total demand rised sharply in every town, reaching to a record rate by the final year.
+  TASK_1: `The table chart compares household electricity use across four coastal towns between 2010 to 2020. Overall, total electricity demand rised sharply in every town, reaching to a record high by the final year of the survey.
 
-In 2010, the power supply in Northville comprises of three sources, and demand stood at 5 millions units before climbing more and more higher in subsequent years. By contrast, Westford lacks of industrial plants, so its electricity figure remained modest throughout the decade, while Eastbay experienced rapid residential expansion that pushed household electricity consumption steadily upward every winter and summer until the municipal grid had to add extra solar capacity and upgrade local transformers to keep power supplies steady across all districts.
+Specifically, the power grid in Northville comprised of three local sources in 2010, and annual demand stood at 5 millions units before climbing more and more higher over the following decade. By contrast, Westford lacked of heavy industrial plants, so its electricity figure remained modest throughout the period, while Eastbay experienced rapid residential expansion that pushed household electricity consumption steadily upward every winter and summer until municipal planners had to install extra solar capacity and upgrade ageing transformers to keep power supplies stable across all districts.
 
-In summary, electricity demand in every town grew substantially, and updated informations confirm that electricity stayed the fastest-growing utility in the chart.`,
+In summary, electricity demand in all four coastal towns grew substantially over the entire ten-year survey period, and official informations also confirmed that residential electricity remained the fastest-growing public utility in the regional report.`,
 };
 
 const STORE = "ielts-linter-demo-v2";
@@ -155,12 +155,26 @@ function render() {
 
 function card(i) {
   const li = el("li", { className: `${i.severity}${i === active ? " on" : ""}`, title: i.rule_id });
-  li.append(el("span", { className: "word", textContent: whole(i) ? "Cả bài" : i.matched_text.trim() || "khoảng trắng" }), el("p", { className: "why", textContent: i.explanation_vi }));
+  li.append(
+    el("button", {
+      type: "button",
+      className: "close-card",
+      textContent: "✕",
+      ariaLabel: "Đóng thẻ cảnh báo",
+      onclick: (e) => { e.stopPropagation(); select(null); },
+    }),
+    el("span", { className: "word", textContent: whole(i) ? "Cả bài" : i.matched_text.trim() || "khoảng trắng" }),
+    el("p", { className: "why", textContent: i.explanation_vi }),
+  );
   if (i.suggestions.length) {
     li.append(el("div", { className: "fixes" }, ...i.suggestions.map((s) =>
       el("button", { type: "button", textContent: s.trim() || s, ariaLabel: `Thay bằng ${s}`, onclick: (e) => { e.stopPropagation(); replace([[i, s]]); } }))));
   }
   if (!whole(i)) li.onclick = () => {
+    if (i === active) {
+      select(null);
+      return;
+    }
     text.focus({ preventScroll: true });
     text.setSelectionRange(i.start_utf16, i.end_utf16);
     select(i, true);
@@ -233,7 +247,16 @@ document.addEventListener("click", (e) => {
   const path = e.composedPath();
   if (active && !path.includes(list) && !path.includes(text)) select(null);
 });
-for (const r of document.querySelectorAll("[name=task]")) r.onchange = run;
+for (const r of document.querySelectorAll("[name=task]")) r.onchange = () => {
+  const next = taskValue();
+  const other = next === "TASK_1" ? "TASK_2" : "TASK_1";
+  if (text.value === SAMPLES[other]) {
+    text.value = SAMPLES[next];
+    typing = false;
+    clearTimeout(idle);
+  }
+  run();
+};
 for (const b of levels) b.onclick = () => { b.ariaPressed = String(b.ariaPressed !== "true"); render(); };
 for (const b of tabs) b.onclick = () => setTab(b.dataset.tab);
 const setText = (s) => {

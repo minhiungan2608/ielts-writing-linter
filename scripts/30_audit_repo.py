@@ -12,7 +12,7 @@ def walk(d):  # không đi vào thư mục bị chặn
         if p.is_dir() and p.name != ".git" and not ignored(p / "x"): yield from walk(p)
         elif p.is_file() and not ignored(p) and p.name != ".DS_Store": yield p
 FILES = list(walk(ROOT))
-TEXT = {p: p.read_text(encoding="utf-8") for p in FILES if p.suffix != ".gz" and "uv.lock" != p.name}
+TEXT = {p: p.read_text(encoding="utf-8") for p in FILES if p.suffix not in (".gz", ".png", ".jpg", ".jpeg", ".webp", ".ico") and "uv.lock" != p.name}
 rel = lambda p: p.relative_to(ROOT).as_posix()
 bad = []
 
