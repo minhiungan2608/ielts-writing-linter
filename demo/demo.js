@@ -1,12 +1,14 @@
 import { loadLinter } from "../js/dist/index.js";
 
 const $ = (id) => document.getElementById(id);
-const [text, mirror, list, stats, status, fixAll, repeats, repeatHint, longSents] = [
-  "text", "mirror", "issues", "stats", "status", "fixall", "repeats", "repeat-hint", "longsents",
+const [text, mirror, list, stats, jump, sheet, status, fixAll, repeats, repeatHint, longSents] = [
+  "text", "mirror", "issues", "stats", "jump", "sheet", "status", "fixall", "repeats", "repeat-hint", "longsents",
 ].map($);
 const levels = [...document.querySelectorAll("[data-level]")];
 const tabs = [...document.querySelectorAll("[data-tab]")];
 const panels = { issues: $("panel-issues"), style: $("panel-style") };
+const asideEl = document.querySelector("aside");
+const isMobile = () => window.matchMedia("(max-width: 820px), (max-height: 520px), (pointer: coarse)").matches;
 
 const SAMPLES = {
   TASK_2: `In my point of view, technology is definately important for modern education, and I am strongly agree that schools should recieve more funding for digital tools. Although online lessons are convenient for students, but most of people still believe that classroom learning is more important.
@@ -43,6 +45,11 @@ function setTab(next) {
     spot = null;
     render();
   }
+}
+
+function jumpToPanel(targetTab) {
+  setTab(targetTab);
+  asideEl?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function run() {
@@ -83,6 +90,67 @@ function renderMirror(visible) {
     mirror.append(name ? el("mark", { className: name, textContent: seg }) : seg);
   }
   mirror.append("\n");
+}
+
+function renderJumpBar() {
+  if (!text.value.trim()) {
+    jump.hidden = true;
+    jump.replaceChildren();
+    return;
+  }
+  const reps = diag?.repeated_words ?? [];
+  const longs = diag?.long_sentences ?? [];
+  const hasErr = issues.some((i) => i.severity === "error");
+  const hasWarn = issues.some((i) => i.severity === "warn");
+  const issueCls = issues.length ? (hasErr ? "has-err" : hasWarn ? "has-warn" : "") : "clean";
+  const issueLabel = issues.length ? `${issues.length} cảnh báo ↓` : "✓ 0 cảnh báo";
+  const pills = [
+    el("button", { type: "button", className: issueCls, textContent: issueLabel, onclick: () => jumpToPanel("issues") }),
+  ];
+  const styleParts = [];
+  if (reps.length) styleParts.push(`${reps.length} từ lặp`);
+  if (longs.length) styleParts.push(`${longs.length} câu dài`);
+  if (styleParts.length) {
+    pills.push(el("button", {
+      type: "button",
+      className: "has-style",
+      textContent: `${styleParts.join(" · ")} ↓`,
+      onclick: () => jumpToPanel("style"),
+    }));
+  }
+  jump.replaceChildren(...pills);
+  jump.hidden = false;
+}
+
+function renderSheet() {
+  if (!active || whole(active)) {
+    sheet.hidden = true;
+    sheet.replaceChildren();
+    return;
+  }
+  sheet.className = `sheet ${active.severity}`;
+  const nodes = [
+    el("button", {
+      type: "button",
+      className: "close-card",
+      textContent: "✕",
+      ariaLabel: "Đóng thẻ cảnh báo",
+      onclick: (e) => { e.stopPropagation(); select(null); },
+    }),
+    el("span", { className: "word", textContent: active.matched_text.trim() || "khoảng trắng" }),
+    el("p", { className: "why", textContent: active.explanation_vi }),
+  ];
+  if (active.suggestions.length) {
+    nodes.push(el("div", { className: "fixes" }, ...active.suggestions.map((s) =>
+      el("button", {
+        type: "button",
+        textContent: s.trim() || s,
+        ariaLabel: `Thay bằng ${s}`,
+        onclick: (e) => { e.stopPropagation(); replace([[active, s]]); },
+      }))));
+  }
+  sheet.replaceChildren(...nodes);
+  sheet.hidden = false;
 }
 
 function renderStyle() {
@@ -136,7 +204,7 @@ function toggleSpot(next) {
   render();
   if (spot) {
     const cls = spot.kind === "word" ? ".spot-word" : ".spot-sent";
-    mirror.querySelector(cls)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    mirror.querySelector(cls)?.scrollIntoView({ block: "center", behavior: "smooth" });
   }
 }
 
@@ -151,18 +219,13 @@ function render() {
   fixAll.textContent = `Sửa ${sure} lỗi có đáp án chắc chắn`;
   if (!visible.length && text.value.trim()) list.append(el("li", { className: "why", textContent: issues.length ? "Các cảnh báo đang bị ẩn bởi bộ lọc." : "Chưa thấy lỗi nào." }));
   renderStyle();
+  renderJumpBar();
+  renderSheet();
 }
 
 function card(i) {
   const li = el("li", { className: `${i.severity}${i === active ? " on" : ""}`, title: i.rule_id });
   li.append(
-    el("button", {
-      type: "button",
-      className: "close-card",
-      textContent: "✕",
-      ariaLabel: "Đóng thẻ cảnh báo",
-      onclick: (e) => { e.stopPropagation(); select(null); },
-    }),
     el("span", { className: "word", textContent: whole(i) ? "Cả bài" : i.matched_text.trim() || "khoảng trắng" }),
     el("p", { className: "why", textContent: i.explanation_vi }),
   );
@@ -170,15 +233,22 @@ function card(i) {
     li.append(el("div", { className: "fixes" }, ...i.suggestions.map((s) =>
       el("button", { type: "button", textContent: s.trim() || s, ariaLabel: `Thay bằng ${s}`, onclick: (e) => { e.stopPropagation(); replace([[i, s]]); } }))));
   }
-  if (!whole(i)) li.onclick = () => {
-    if (i === active) {
-      select(null);
-      return;
-    }
-    text.focus({ preventScroll: true });
-    text.setSelectionRange(i.start_utf16, i.end_utf16);
-    select(i, true);
-  };
+  if (!whole(i)) {
+    li.dataset.jump = "1";
+    li.onclick = () => {
+      if (i === active) {
+        select(null);
+        return;
+      }
+      if (!isMobile()) {
+        text.focus({ preventScroll: true });
+        text.setSelectionRange(i.start_utf16, i.end_utf16);
+      } else if (document.activeElement === text) {
+        text.blur();
+      }
+      select(i, true);
+    };
+  }
   return li;
 }
 
@@ -189,18 +259,19 @@ function select(i, fromList = false) {
   render();
   list.scrollTop = scroll;
   if (!i) return;
-  if (fromList) mirror.querySelector(".on")?.scrollIntoView({ block: "nearest" });
-  else {  // chỉ cuộn trong danh sách, không kéo cả trang khỏi khung viết
+  if (fromList) mirror.querySelector(".on")?.scrollIntoView({ block: "center", behavior: isMobile() ? "smooth" : "auto" });
+  else {  // chỉ cuộn trong danh sách trên desktop, không kéo cả trang khỏi khung viết
     const li = list.querySelector(".on");
-    if (!li) return;
+    if (!li || !list.clientHeight) return;
     const gap = li.getBoundingClientRect().top - list.getBoundingClientRect().top;
     if (gap < 0 || gap + li.offsetHeight > list.clientHeight) list.scrollTop += gap;
   }
 }
 
-/** Thay một lần toàn khoảng sửa để Ctrl+Z/Cmd+Z hoàn tác trọn gói; không lệch offset. */
+/** Thay một lần toàn khoảng sửa để Ctrl+Z/Cmd+Z hoàn tác trọn gói; trên mobile không bật bàn phím ảo ngoài ý muốn. */
 function replace(pairs) {
   if (!pairs.length) return;
+  const keepFocus = !isMobile() || document.activeElement === text;
   text.focus({ preventScroll: true });
   const sorted = [...pairs].sort((a, b) => a[0].start_utf16 - b[0].start_utf16);
   const from = sorted[0][0].start_utf16;
@@ -215,6 +286,7 @@ function replace(pairs) {
   clearTimeout(idle);
   text.setSelectionRange(from, to);
   if (!document.execCommand(out ? "insertText" : "delete", false, out)) text.setRangeText(out, from, to, "end");
+  if (!keepFocus) text.blur();
   typing = false;
   clearTimeout(idle);
   run();
@@ -245,7 +317,7 @@ document.addEventListener("selectionchange", () => {
 });
 document.addEventListener("click", (e) => {
   const path = e.composedPath();
-  if (active && !path.includes(list) && !path.includes(text)) select(null);
+  if (active && !path.includes(list) && !path.includes(sheet) && !path.includes(text)) select(null);
 });
 for (const r of document.querySelectorAll("[name=task]")) r.onchange = () => {
   const next = taskValue();
@@ -260,12 +332,14 @@ for (const r of document.querySelectorAll("[name=task]")) r.onchange = () => {
 for (const b of levels) b.onclick = () => { b.ariaPressed = String(b.ariaPressed !== "true"); render(); };
 for (const b of tabs) b.onclick = () => setTab(b.dataset.tab);
 const setText = (s) => {
-  text.focus();
+  const keepFocus = !s || !isMobile() || document.activeElement === text;
+  text.focus({ preventScroll: true });
   text.select();
   if (!document.execCommand(s ? "insertText" : "delete", false, s)) text.value = s;
   typing = false;
   clearTimeout(idle);
   text.setSelectionRange(0, 0);
+  if (!keepFocus) text.blur();
   run();
 };
 $("sample").onclick = () => setText(SAMPLES[taskValue()]);

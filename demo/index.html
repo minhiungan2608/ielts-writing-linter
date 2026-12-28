@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IELTS Writing Linter — Soát lỗi chính tả, bẫy Việt–Anh &amp; từ lặp</title>
 <meta name="description" content="Công cụ soát lỗi IELTS Academic Writing miễn phí: bắt lỗi chính tả, bẫy giao thoa Việt–Anh, từ lặp và câu dài (>40 từ). Chạy 100% cục bộ trên trình duyệt, không gửi bài lên máy chủ.">
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 <meta name="twitter:description" content="Bắt lỗi chính tả, bẫy Việt–Anh, từ lặp &amp; câu dài (>40 từ). Chạy 100% cục bộ trên trình duyệt.">
 <meta name="twitter:image" content="https://linter.theieltsmyth.com/demo/og-card.png">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="demo.css?v=0.2.0b">
 </head>
 <body>
 <header>
@@ -35,6 +35,7 @@
 <main>
   <section class="write" aria-label="Khung viết">
     <dl id="stats"></dl>
+    <div id="jump" class="jump-bar" hidden></div>
     <div class="paper">
       <div id="mirror" aria-hidden="true"></div>
       <textarea id="text" aria-label="Bài viết" placeholder="Gõ hoặc dán bài viết IELTS của bạn vào đây." spellcheck="false" autocomplete="off" autocapitalize="off" data-gramm="false" disabled></textarea>
@@ -73,6 +74,8 @@
   </aside>
 </main>
 
+<div id="sheet" class="sheet" role="region" aria-label="Chi tiết cảnh báo đang chọn" hidden></div>
+
 <footer>
   <span>Chạy 100% cục bộ trên trình duyệt — bài viết của bạn không gửi lên máy chủ.</span>
   <nav class="links" aria-label="Liên kết">
@@ -81,6 +84,6 @@
     <a href="https://github.com/minhiungan2608/ielts-writing-linter" target="_blank" rel="noopener noreferrer">GitHub</a>
   </nav>
 </footer>
-<script type="module" src="demo.js"></script>
+<script type="module" src="demo.js?v=0.2.0b"></script>
 </body>
 </html>
